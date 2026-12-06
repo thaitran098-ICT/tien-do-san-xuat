@@ -51,6 +51,8 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .tools input[type=search]{flex:1 1 220px}
 .chips{display:flex;gap:6px;overflow-x:auto;width:100%;padding-bottom:2px}
 .chips button{white-space:nowrap;border-radius:99px;padding:6px 12px;font-size:13px}
+.grip{display:inline-block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 10px 6px 0;margin-left:-2px;font-size:20px;line-height:1;color:#6b7c73}
+.dragging{opacity:.92;box-shadow:0 10px 28px rgba(0,0,0,.28);outline:2px solid var(--g);position:relative;z-index:6;background:#fff}
 .chips button.on{background:var(--g);border-color:var(--g);color:#fff}
 .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
@@ -318,10 +320,8 @@ function applyOrders(r) {
   render();
 }
 
-const isMineTodo = o => state.user.role === 'ThanhVien' && !o.hidden && o.steps.some(s => s.can === 'done');
 function filters() {
   const list = [];
-  if (state.user.role === 'ThanhVien') list.push(['todo', 'Chờ tôi làm', isMineTodo]);
   list.push(['open', 'Đang làm', o => !o.hidden && !o.done], ['done', 'Đã xong', o => !o.hidden && o.done], ['all', 'Tất cả', o => !o.hidden]);
   if (state.user.role === 'Admin') list.push(['hidden', 'Đã ẩn', o => o.hidden]);
   return list;
@@ -356,9 +356,10 @@ const hideBtn = o => state.user.role === 'Admin'
   ? `<button class="small" data-do="hide" data-o="${state.orders.indexOf(o)}">${o.hidden ? 'Bỏ ẩn' : 'Ẩn'}</button>` : '';
 const progress = o => `<span class="tag ${o.done ? 'full' : ''}">${o.steps.filter(s => s.done).length}/${o.steps.length}</span>`;
 
+const gripHtml = () => state.user.role === 'Admin' ? '<span class="grip" title="Kéo để đổi thứ tự" aria-label="Kéo để đổi thứ tự">⠿</span>' : '';
 function cardHtml(o) {
   return `<article class="card ${o.hidden ? 'off' : ''}">
-    <div class="top"><span class="lsx">${esc(o.lsx)}</span><span><span class="tag">${esc(o.machineText || 'Chưa gán máy')}</span> ${progress(o)}</span></div>
+    <div class="top"><span class="lsx">${gripHtml()}${esc(o.lsx)}</span><span><span class="tag">${esc(o.machineText || 'Chưa gán máy')}</span> ${progress(o)}</span></div>
     <div class="title">${esc(o.title)}</div>
     <div class="meta">${esc(o.customer)}${o.contract ? ' • ' + esc(o.contract) : ''}</div>
     <div class="due">Ngày giao: <b class="red">${esc(o.due || 'chưa có')}</b></div>
@@ -372,8 +373,8 @@ function tableHtml(list) {
   const names = { Truoc: 'Trước in', CheBan: 'Chế bản', In: 'In', SauIn: 'Sau in' };
   const cell = (o, key) => '<td>' + visibleSteps(o).filter(([s]) => s.stage === key).map(([s, i]) => tileHtml(o, s, i)).join('') + '</td>';
   return `<div class="scroll"><table class="orders"><thead><tr><th>Lệnh SX</th><th>Khách hàng / Bài in</th><th>Máy / Giao</th>${keys.map(k => `<th>${names[k]}</th>`).join('')}</tr></thead><tbody>${list.map(o => `
-    <tr class="${o.hidden ? 'meta' : ''}">
-      <td><div class="lsx">${esc(o.lsx)}</div><div class="meta">${esc(o.contract)}</div><div style="margin:4px 0">${progress(o)}</div>${hideBtn(o)}</td>
+    <tr class="${o.hidden ? 'meta' : ''}" data-key="${esc(o.lsx)}">
+      <td><div class="lsx">${gripHtml()}${esc(o.lsx)}</div><div class="meta">${esc(o.contract)}</div><div style="margin:4px 0">${progress(o)}</div>${hideBtn(o)}</td>
       <td style="min-width:200px"><div class="title" style="margin-top:0">${esc(o.title)}</div><div class="meta">${esc(o.customer)}</div><details data-k="${esc(o.lsx)}"><summary>Yêu cầu kỹ thuật</summary><div class="spec">${esc(o.spec || 'Không có')}</div></details></td>
       <td><span class="tag">${esc(o.machineText || 'Chưa gán')}</span><div class="due red">${esc(o.due || '')}</div></td>
       ${keys.map(k => cell(o, k)).join('')}
@@ -393,7 +394,6 @@ function render() {
   const test = all.find(f => f[0] === state.filter)[2];
   const list = state.orders.filter(o => test(o) && byMachine(o) &&
     (!q || [o.lsx, o.contract, o.customer, o.title, o.spec, o.machineText].join(' ').toLowerCase().includes(q)));
-  list.sort((a, b) => isMineTodo(b) - isMineTodo(a));
   // Giữ trạng thái đang mở của "Yêu cầu kỹ thuật" khi tự làm mới
   const open = new Set([...$('list').querySelectorAll('details[open]')].map(d => d.closest('[data-key]')?.dataset.key || d.dataset.k));
   $('list').innerHTML = !list.length ? '<div class="empty">Không có lệnh sản xuất nào.</div>'
@@ -402,6 +402,61 @@ function render() {
   $('list').querySelectorAll('details').forEach(d => { if (open.has(d.closest('[data-key]')?.dataset.key || d.dataset.k)) d.open = true; });
 }
 $('search').oninput = () => render();
+
+/* ---------- Admin kéo thả để đổi thứ tự sản xuất ---------- */
+let drag = null;
+function dragSiblings(el) {
+  return [...el.parentElement.children].filter(c => c.dataset.key !== undefined);
+}
+function dragMove() {
+  const el = drag.el, sibs = dragSiblings(el).filter(c => c !== el);
+  let before = null;
+  for (const c of sibs) {
+    const r = c.getBoundingClientRect();
+    if (drag.y < r.top + r.height / 2) { before = c; break; }
+  }
+  if (before !== el.nextElementSibling) el.parentElement.insertBefore(el, before);
+}
+function dragLoop() {
+  if (!drag) return;
+  const edge = 90;
+  if (drag.y < edge) scrollBy(0, -14);
+  else if (drag.y > innerHeight - edge) scrollBy(0, 14);
+  dragMove();
+  drag.raf = requestAnimationFrame(dragLoop);
+}
+$('list').addEventListener('pointerdown', e => {
+  const g = e.target.closest('.grip');
+  if (!g || state.user?.role !== 'Admin' || drag) return;
+  const el = g.closest('[data-key]');
+  if (!el) return;
+  e.preventDefault();
+  g.setPointerCapture(e.pointerId);
+  const sibs = dragSiblings(el);
+  drag = { el, g, id: e.pointerId, y: e.clientY, key: el.dataset.key, prev: sibs[sibs.indexOf(el) - 1] || null, next: sibs[sibs.indexOf(el) + 1] || null };
+  state.dragging = true;
+  el.classList.add('dragging');
+  drag.raf = requestAnimationFrame(dragLoop);
+});
+window.addEventListener('pointermove', e => { if (drag && e.pointerId === drag.id) drag.y = e.clientY; });
+async function endDrag(e, cancel) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  cancelAnimationFrame(d.raf);
+  d.el.classList.remove('dragging');
+  const sibs = dragSiblings(d.el), i = sibs.indexOf(d.el);
+  const next = sibs[i + 1] || null, prev = sibs[i - 1] || null;
+  const same = (next && d.next && next === d.next) || (!next && !d.next);
+  state.dragging = false;
+  if (cancel || same) { render(); return; }
+  try {
+    await send('moveOrder', next ? { lsx: d.key, before: next.dataset.key } : { lsx: d.key, after: prev.dataset.key });
+    toast('Đã đổi thứ tự sản xuất.', true);
+  } catch (err) { toast(err.message); refresh(true); }
+}
+window.addEventListener('pointerup', e => endDrag(e, false));
+window.addEventListener('pointercancel', e => endDrag(e, true));
+
 
 async function send(action, data) {
   const v = ++state.version;
@@ -571,7 +626,7 @@ function touch() { lastActive = Date.now(); activeSinceSync = true; store.set('l
 }, { passive: true, capture: true }));
 function tick() {
   if (expired()) return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
-  if (!state.user || document.hidden || state.pending || $('dlg').open || Date.now() - lastSync < 55000) return;
+  if (!state.user || state.dragging || document.hidden || state.pending || $('dlg').open || Date.now() - lastSync < 55000) return;
   const active = activeSinceSync;
   activeSinceSync = false;
   lastSync = Date.now();
