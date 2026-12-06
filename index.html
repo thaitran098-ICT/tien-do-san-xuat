@@ -388,7 +388,7 @@ function render() {
   if (!all.some(f => f[0] === state.filter)) state.filter = 'open';
   const byMachine = o => !state.machine || o.machines.includes(state.machine);
   $('chips').innerHTML = all.map(([k, t, f]) => `<button data-do="filter" data-v="${k}" class="${state.filter === k ? 'on' : ''}">${t} (${state.orders.filter(o => byMachine(o) && f(o)).length})</button>`).join('') +
-    (state.user.role === 'ThanhVien' ? '' : ['G1', 'G2', 'Ko5'].map(m => `<button data-do="machine" data-v="${m}" class="${state.machine === m ? 'on' : ''}">Máy ${m}</button>`).join(''));
+    (state.user.role !== 'Admin' ? '' : ['G1', 'G2', 'Ko5'].map(m => `<button data-do="machine" data-v="${m}" class="${state.machine === m ? 'on' : ''}">Máy ${m}</button>`).join(''));
   const q = $('search').value.trim().toLowerCase();
   const test = all.find(f => f[0] === state.filter)[2];
   const list = state.orders.filter(o => test(o) && byMachine(o) &&
