@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Tiến độ sản xuất - Nhà máy In Bao bì</title>
-<!-- phiên bản 2026-12-08 v4 -->
+<!-- phiên bản 2026-12-08 v5 -->
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -357,6 +357,7 @@ function tileHtml(o, s, i) {
     : `<div class="${cls}">${body}</div>`;
 }
 const NOTE_PRESETS = ['Chờ vật tư', 'Máy hỏng', 'Chờ duyệt mẫu', 'Chờ khâu trước', 'Chờ khách xác nhận'];
+const NOTE_OTHER = 'Lý do khác';
 const noteHtml = o => o.note ? `<div class="note">📝 ${esc(o.note.text)}<small>${esc([o.note.by, o.note.at].filter(Boolean).join(' • '))}</small></div>` : '';
 const noteBtn = o => state.user.role === 'Admin' || state.user.role === 'ThanhVien'
   ? `<button class="small" data-do="note" data-o="${state.orders.indexOf(o)}">📝 Ghi chú</button>` : '';
@@ -455,18 +456,25 @@ $('list').onclick = e => {
       .catch(e => { toast(e.message); b.disabled = false; });
   } else if (b.dataset.do === 'note') {
     const cur = o.note ? o.note.text : '';
+    const sel = cur ? (NOTE_PRESETS.includes(cur) ? cur : NOTE_OTHER) : '';
     dialog(`<h3>Ghi chú lệnh ${esc(o.lsx)}</h3>
-      <label>Lý do thường gặp</label>
-      <select id="nPre"><option value="">-- Chọn --</option>${NOTE_PRESETS.map(p => `<option>${esc(p)}</option>`).join('')}</select>
-      <label>Ghi chú (tối đa 120 ký tự)</label><input id="nTxt" maxlength="120" value="${esc(cur)}">
+      <label>Lý do</label>
+      <select id="nPre"><option value="">-- Chọn lý do --</option>${[...NOTE_PRESETS, NOTE_OTHER].map(p => `<option ${p === sel ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <div id="nBox" class="${sel === NOTE_OTHER ? '' : 'hidden'}"><label>Nội dung (tối đa 120 ký tự)</label><input id="nTxt" maxlength="120" value="${esc(sel === NOTE_OTHER ? cur : '')}"></div>
       ${cur ? '<button type="button" class="small danger" id="nDel" style="margin-top:10px">Xóa ghi chú</button>' : ''}`,
       async () => {
-        const t = $('nTxt').value.trim();
-        if (!t) throw new Error('Hãy chọn lý do hoặc nhập ghi chú.');
+        const pre = $('nPre').value;
+        if (!pre) throw new Error('Hãy chọn lý do.');
+        const t = pre === NOTE_OTHER ? $('nTxt').value.trim() : pre;
+        if (!t) throw new Error('Hãy nhập nội dung cho "' + NOTE_OTHER + '".');
         await send('setNote', { lsx: o.lsx, note: t });
         toast('Đã lưu ghi chú.', true);
       }, 'Lưu');
-    $('nPre').onchange = () => { if ($('nPre').value) $('nTxt').value = $('nPre').value; };
+    $('nPre').onchange = () => {
+      const other = $('nPre').value === NOTE_OTHER;
+      $('nBox').classList.toggle('hidden', !other);
+      if (other) $('nTxt').focus();
+    };
     if ($('nDel')) $('nDel').onclick = async () => {
       try { await send('setNote', { lsx: o.lsx, note: '' }); $('dlg').close(); toast('Đã xóa ghi chú.', true); }
       catch (e) { toast(e.message); }
