@@ -526,7 +526,7 @@ function drawUsers() {
       <div class="meta">Đăng ký: ${esc(u.created)}${self ? ' • tài khoản của bạn' : ''}</div>
       ${self ? '' : `<div class="row">
         <select data-f="role">${options(Object.entries(ROLE_NAME), u.role, '-- Vai trò --')}</select>
-        <select data-f="khau" class="${u.role === 'ThanhVien' ? '' : 'hidden'}">${options(KHAU.map(k => [k, k]), u.khau, '-- Khâu phụ trách --')}</select>
+        <select data-f="khau" class="${u.role === 'ThanhVien' ? '' : 'hidden'}">${options(KHAU.filter(k => k !== 'Sau in' || u.khau === k).map(k => [k, k]), u.khau, '-- Khâu phụ trách --')}</select>
       </div>
       <div class="row">
         <button class="primary small" data-op="save">${u.status === 'Chờ duyệt' ? 'Duyệt' : u.status === 'Khóa' ? 'Mở khóa' : 'Lưu quyền'}</button>
