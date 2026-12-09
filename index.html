@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Tiến độ sản xuất - Nhà máy In Bao bì</title>
-<!-- phiên bản 2026-12-08 v5 -->
+<!-- phiên bản 2026-12-10 v6 -->
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -149,6 +149,7 @@ dialog h3{margin:0 0 6px}
 
 <script>
 // Link máy chủ (/exec) nằm trong file config.js
+const APP_VER = '2026-12-10 v6';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -655,6 +656,22 @@ function tick() {
 }
 setInterval(tick, 15000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+
+
+/* ---------- Tự cập nhật giao diện: shortcut/PWA hay giữ bản cũ trong cache ---------- */
+async function checkVersion() {
+  try {
+    const r = await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
+    const m = (await r.text()).match(/const APP_VER = '([^']+)'/);
+    if (m && m[1] !== APP_VER) {
+      const u = new URL(location.href);
+      u.searchParams.set('v', m[1]);
+      location.replace(u.toString());
+    }
+  } catch (e) { /* offline: bỏ qua */ }
+}
+checkVersion();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
 
 /* ---------- Khởi động ---------- */
 document.querySelectorAll('img.logo').forEach(i => { i.onerror = () => { i.onerror = null; i.src = 'icon-192.png'; }; i.src = LOGO; });
