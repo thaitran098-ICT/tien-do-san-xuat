@@ -408,9 +408,21 @@ function render() {
     (!q || [o.lsx, o.contract, o.customer, o.title, o.spec, o.machineText].join(' ').toLowerCase().includes(q)));
   // Giữ trạng thái đang mở của "Yêu cầu kỹ thuật" khi tự làm mới
   const open = new Set([...$('list').querySelectorAll('details[open]')].map(d => d.closest('[data-key]')?.dataset.key || d.dataset.k));
-  $('list').innerHTML = !list.length ? '<div class="empty">Không có lệnh sản xuất nào.</div>'
-    : wide.matches ? tableHtml(list)
-    : `<div class="cards">${list.map(o => `<div data-key="${esc(o.lsx)}" style="min-width:0">${cardHtml(o)}</div>`).join('')}</div>`;
+  if (!list.length) {
+    const total = state.orders.length;
+    const hiddenN = state.orders.filter(o => o.hidden).length;
+    const doneN = state.orders.filter(o => !o.hidden && o.done).length;
+    let hint = 'Không có lệnh phù hợp bộ lọc hiện tại.';
+    if (!total) hint = 'Không có lệnh nào từ máy chủ. Kiểm tra tab DonHang và quyền đăng nhập.';
+    else if (state.filter === 'open' && (hiddenN || doneN))
+      hint = `Đang làm trống. Có ${doneN} lệnh đã xong và ${hiddenN} lệnh ẩn — thử tab Tất cả hoặc Đã ẩn.`;
+    else if (state.filter !== 'all' && total)
+      hint = `Không có lệnh ở tab này (tổng ${total} lệnh trên máy chủ). Thử tab Tất cả.`;
+    $('list').innerHTML = `<div class="empty">${hint}</div>`;
+  } else {
+    $('list').innerHTML = wide.matches ? tableHtml(list)
+      : `<div class="cards">${list.map(o => `<div data-key="${esc(o.lsx)}" style="min-width:0">${cardHtml(o)}</div>`).join('')}</div>`;
+  }
   $('list').querySelectorAll('details').forEach(d => { if (open.has(d.closest('[data-key]')?.dataset.key || d.dataset.k)) d.open = true; });
 }
 $('search').oninput = () => render();
@@ -517,10 +529,20 @@ $('importBtn').onclick = async () => {
   b.disabled = true; b.textContent = 'Đang quét...';
   try {
     const r = await send('importNow', {});
-    const s = r.summary;
+    const s = r.summary || {};
     const warns = s.warnings || [];
-    if (s.errors.length || warns.length) dialog(`<h3>Đã nhập ${s.imported} file${s.errors.length ? ', có lỗi' : ', cần kiểm tra'}</h3>${s.errors.length ? `<p>${s.errors.map(esc).join('<br>')}</p>` : ''}${warns.length ? `<p class="meta">⚠ ${warns.map(esc).join('<br>⚠ ')}</p>` : ''}`);
-    else toast(s.imported ? `Đã nhập ${s.imported} file LSX.` : 'Không có file mới trong thư mục "LSX Mới".', true);
+    const errs = s.errors || [];
+    const scanned = s.scanned || 0;
+    const created = (s.created || []).length;
+    if (errs.length || warns.length) {
+      dialog(`<h3>Quét ${scanned} file — nhập ${s.imported || 0}${created ? ` (mới ${created})` : ''}${errs.length ? ', có lỗi' : ''}</h3>` +
+        (errs.length ? `<p>${errs.map(esc).join('<br>')}</p>` : '') +
+        (warns.length ? `<p class="meta">⚠ ${warns.map(esc).join('<br>⚠ ')}</p>` : '') +
+        `<p class="meta">File lỗi nằm trong thư mục Drive "LSX Lỗi". File OK đã chuyển sang "LSX Đã nhập".</p>`);
+    } else {
+      toast(s.imported ? `Đã nhập ${s.imported} file LSX${created ? ` (${created} lệnh mới)` : ''}.` : 'Không có file Excel mới trong thư mục "LSX Mới".', true);
+    }
+    await refresh(true);
   } catch (e) { toast(e.message); }
   finally { b.disabled = false; b.textContent = 'Nhập LSX'; }
 };
