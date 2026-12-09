@@ -153,7 +153,7 @@ const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
 const SAUIN_GROUPS = ['Cán màng', 'Bế', 'UV', 'Máy dán', 'Thành phẩm'];
-const KHAU = ['Trước in', 'Chế bản', 'In - G1', 'In - G2', 'In - Ko5', ...SAUIN_GROUPS.map(g => 'Sau in - ' + g), 'Sau in'];
+const KHAU = ['Trước in - Cắt', 'Chế bản', 'In - G1', 'In - G2', 'In - Ko5', ...SAUIN_GROUPS.map(g => 'Sau in - ' + g), 'Sau in'];
 const ROLE_NAME = { Admin: 'Admin', ThanhVien: 'Nhân viên', Khach: 'Xem' };
 const RULES = [
   ['Từ 8 ký tự', p => p.length >= 8],
@@ -332,7 +332,7 @@ function filters() {
 const STAGE_ORDER = ['Truoc', 'CheBan', 'In', 'SauIn'];
 function ownStageIdx(u) {
   if (u.role !== 'ThanhVien') return 3;
-  return u.khau === 'Trước in' ? 0 : u.khau === 'Chế bản' ? 1 : u.khau.startsWith('In - ') ? 2 : 3;
+  return u.khau === 'Trước in - Cắt' ? 0 : u.khau === 'Chế bản' ? 1 : u.khau.startsWith('In - ') ? 2 : 3;
 }
 /** Nhân viên chỉ thấy thẻ của khâu mình và các khâu trước đó; máy in chỉ thấy máy mình, nhóm sau in chỉ thấy nhóm mình */
 function visibleSteps(o) {
@@ -374,14 +374,15 @@ function cardHtml(o) {
     <div class="title">${esc(o.title)}</div>
     <div class="meta">${esc(o.customer)}${o.contract ? ' • ' + esc(o.contract) : ''}</div>
     <div class="due">Ngày giao: <b class="red">${esc(o.due || 'chưa có')}</b></div>${warnHtml(o)}${noteHtml(o)}
+    <div class="actions" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px">${prioBtns(o)}${noteBtn(o)}${hideBtn(o)}</div>
     <div class="steps">${visibleSteps(o).map(([s, i]) => tileHtml(o, s, i)).join('')}</div>
-    <div class="foot"><details><summary>Yêu cầu kỹ thuật</summary><div class="spec">${esc(o.spec || 'Không có')}</div></details><span>${prioBtns(o)}${noteBtn(o)}${hideBtn(o)}</span></div>
+    <div class="foot"><details><summary>Yêu cầu kỹ thuật</summary><div class="spec">${esc(o.spec || 'Không có')}</div></details></div>
   </article>`;
 }
 
 function tableHtml(list) {
   const keys = STAGE_ORDER.filter((k, i) => i <= ownStageIdx(state.user));
-  const names = { Truoc: 'Trước in', CheBan: 'Chế bản', In: 'In', SauIn: 'Sau in' };
+  const names = { Truoc: 'Trước in - Cắt', CheBan: 'Chế bản', In: 'In', SauIn: 'Sau in' };
   const cell = (o, key) => '<td>' + visibleSteps(o).filter(([s]) => s.stage === key).map(([s, i]) => tileHtml(o, s, i)).join('') + '</td>';
   return `<div class="scroll"><table class="orders"><thead><tr><th>Lệnh SX</th><th>Khách hàng / Bài in</th><th>Máy / Giao</th>${keys.map(k => `<th>${names[k]}</th>`).join('')}</tr></thead><tbody>${list.map(o => `
     <tr class="${o.hidden ? 'meta' : ''}" data-key="${esc(o.lsx)}">
