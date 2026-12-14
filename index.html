@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Tiến độ sản xuất - Nhà máy In Bao bì</title>
-<!-- phiên bản 2026-12-11 v7 -->
+<!-- phiên bản 2026-12-11 v8 -->
 <link rel="manifest" href="manifest.webmanifest">
 <script src="config.js"></script>
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -56,6 +56,19 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .chips button.on{background:var(--g);border-color:var(--g);color:#fff}
 .cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.tvbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.tvtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.tvtop h2{margin:0;font-size:clamp(20px,1.7vw,34px)}
+.tvt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(13px,1.02vw,22px)}
+.tvt th{background:#eef3fb;text-align:left;padding:8px 10px}
+.tvt td{padding:9px 10px;vertical-align:top;border-top:1px solid var(--line)}
+.tvt tr.rowyel td{background:#fef9c3}.tvt tr.rowred td{background:#fee2e2}
+.tvt .sub,.tvtop .sub{color:var(--mute);font-size:.85em}
+.tvt .ln{display:block;line-height:1.5}.tvt .ok{color:#166534}.tvt .wt{color:var(--mute)}.tvt .wn{color:#854d0e;font-weight:600}
+.bg{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.85em;margin:0 4px 4px 0;font-weight:600}
+.bg.r{background:#fecaca;color:#991b1b}.bg.y{background:#fde68a;color:#854d0e}.bg.gr{background:#dcfce7;color:#166534}.bg.bl{background:#dbeafe;color:#1e40af}
+.mini{display:inline-block;width:3.2em;height:.5em;border-radius:99px;background:#e2e8f0;vertical-align:middle;overflow:hidden}.mini i{display:block;height:100%;background:var(--g)}
+body.tvmode main{max-width:none}
 .card.off{opacity:.65;border-style:dashed}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .lsx{font-weight:800;color:var(--gd)}
@@ -110,8 +123,8 @@ dialog h3{margin:0 0 6px}
   </div>
   <nav id="tabs" class="hidden">
     <button data-tab="orders">Lệnh SX</button>
-    <button data-tab="users">Tài khoản</button>
-    <button data-tab="history">Lịch sử</button>
+    <button data-tab="users" data-admin="1">Tài khoản</button>
+    <button data-tab="history" data-admin="1">Lịch sử</button>
   </nav>
 </header>
 <main>
@@ -141,6 +154,7 @@ dialog h3{margin:0 0 6px}
     </div>
     <div id="list"></div>
   </section>
+  <section id="tv" class="hidden"></section>
   <section id="users" class="hidden"></section>
   <section id="history" class="hidden"></section>
 </main>
@@ -149,7 +163,7 @@ dialog h3{margin:0 0 6px}
 
 <script>
 // Link máy chủ (/exec) nằm trong file config.js
-const APP_VER = '2026-12-11 v7';
+const APP_VER = '2026-12-13 v10';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -297,7 +311,7 @@ function signOut(message) {
   store.set('token', '');
   if ($('dlg').open) $('dlg').close();
   $('list').innerHTML = $('users').innerHTML = $('history').innerHTML = '';
-  ['header', 'orders', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
+  ['header', 'orders', 'tv', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
   $('auth').classList.remove('hidden');
   setAuthMode(false);
   if (message) authMsg(message);
@@ -314,11 +328,23 @@ function applyOrders(r) {
   state.orders = r.orders;
   lastSync = Date.now();
   const admin = r.user.role === 'Admin';
+  const viewer = r.user.role === 'Khach';
+  store.set('role', r.user.role);
   if (!admin) state.tab = 'orders';
   $('auth').classList.add('hidden');
   $('header').classList.remove('hidden');
   $('who').textContent = r.user.name + ' • ' + (r.user.khau || ROLE_NAME[r.user.role]);
-  ['tabs', 'newOrder', 'importBtn'].forEach(i => $(i).classList.toggle('hidden', !admin));
+  document.body.classList.toggle('tvmode', viewer);
+  $('tabs').classList.toggle('hidden', !admin);
+  ['newOrder', 'importBtn'].forEach(i => $(i).classList.toggle('hidden', !admin));
+  if (viewer) {
+    ['orders', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
+    $('tv').classList.remove('hidden');
+    state.tvErr = '';
+    drawTv();
+    return;
+  }
+  $('tv').classList.add('hidden');
   showTab(state.tab, false);
   render();
 }
@@ -342,7 +368,7 @@ function visibleSteps(o) {
     if (u.role !== 'ThanhVien') return true;
     if (STAGE_ORDER.indexOf(s.stage) > own) return false;
     if (s.stage === 'In' && u.khau.startsWith('In - ')) return s.machine === u.khau.slice(5);
-    if (s.stage === 'SauIn') return s.khau === u.khau;
+    if (s.stage === 'SauIn') return s.khau === u.khau || s.khau === 'Sau in';
     return true;
   });
 }
@@ -636,16 +662,130 @@ $('account').onclick = () => {
     $('cNew').oninput = () => drawRules('cRules', $('cNew').value);
   };
 };
-$('reload').onclick = () => state.tab === 'orders' ? refresh(true) : showTab(state.tab);
+$('reload').onclick = () => state.tab === 'orders' || state.user?.role === 'Khach' ? refresh(true) : showTab(state.tab);
 
+/* ---------- Màn hình TV cho tài khoản Xem: KHSX, chia trang, tự cập nhật mỗi 10 phút ---------- */
+const TV_REFRESH_MS = 10 * 60 * 1000, TV_PAGE_MS = 2 * 60 * 1000;
+state.tvPage = 0; state.tvPages = 1; state.tvErr = '';
+let tvPageTimer = null;
+const shortName = t => { const s = String(t || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); return s.length > 26 ? s.slice(0, 25) + '…' : s; };
+const loaiNames = ls => ls.length <= 2 ? ls.map(l => shortName(l.ten) || 'Loại ' + l.n).join(', ') + ' (Loại ' + ls.map(l => l.n).join(', ') + ')' : 'Loại ' + ls.map(l => l.n).join(', ');
+function tvDetail(o) {
+  const L = [];
+  const mk = (cls, t) => L.push(`<span class="ln ${cls}">${esc(t)}</span>`);
+  if (o.done) { mk('ok', '✓ Đã xong tất cả khâu'); }
+  else {
+    const prep = o.steps.filter(s => s.done && ['Cat', 'Truoc', 'CheBan'].includes(s.stage)).pop();
+    if (prep) mk('ok', '✓ ' + prep.label + ' xong' + (prep.at ? ' ' + prep.at : ''));
+    if ((o.loai || []).length) {
+      const by = {};
+      const order = [];
+      o.loai.forEach(l => l.parts.forEach(p => {
+        if (!by[p.label]) { by[p.label] = { done: [], wait: [] }; order.push(p.label); }
+        by[p.label][p.done ? 'done' : 'wait'].push(l);
+      }));
+      const isIn = k => /^In /.test(k);
+      order.filter(k => isIn(k) && by[k].done.length).forEach(k => mk('ok', '✓ ' + k + ' xong ' + loaiNames(by[k].done)));
+      const sd = order.filter(k => !isIn(k) && by[k].done.length && !by[k].wait.length);
+      if (sd.length) mk('ok', '✓ Sau in xong: ' + sd.join(', '));
+      order.filter(k => isIn(k) && by[k].wait.length).forEach(k => mk('wt', '○ ' + k + ' chưa in ' + 'Loại ' + by[k].wait.map(l => l.n).join(', ')));
+      const sw = order.filter(k => !isIn(k) && by[k].wait.length);
+      if (sw.length) mk('wt', '○ Sau in chờ: ' + sw.join(', '));
+    } else {
+      const d = o.steps.filter(s => s.done && !['Cat', 'Truoc', 'CheBan'].includes(s.stage)).map(s => s.label);
+      const w = o.steps.filter(s => !s.done).map(s => s.label);
+      if (d.length) mk('ok', '✓ Xong: ' + d.join(', '));
+      if (w.length) mk('wt', '○ Chờ: ' + w.join(', '));
+    }
+  }
+  (o.stuck || []).forEach(k => mk('wn', `⛔ Dừng ở ${k.label} đã ${k.hours} giờ`));
+  if (o.note) mk('wn', '📝 ' + o.note.text);
+  return L.join('') || '<span class="ln wt">—</span>';
+}
+function tvStatus(o) {
+  const b = [];
+  const add = (c, t) => b.push(`<span class="bg ${c}">${esc(t)}</span>`);
+  if (o.done) add('gr', 'Hoàn thành');
+  else {
+    if (o.risk && o.risk.level) add(o.risk.level === 'red' ? 'r' : 'y', o.risk.text);
+    if ((o.stuck || []).length) add('y', 'Kẹt ' + Math.max.apply(null, o.stuck.map(k => k.hours)) + 'h');
+    add('bl', o.cur === 'In' ? 'Đang in' : o.cur === 'Sau in' ? 'Sau in' : 'Chuẩn bị');
+  }
+  return b.join('');
+}
+function drawTv() {
+  if (!state.user || state.user.role !== 'Khach') return;
+  const list = state.orders.filter(o => !o.hidden);
+  const rows = list.map(o => {
+    const cls = !o.done && o.risk && o.risk.overdue ? 'rowred' : !o.done && (o.stuck || []).length ? 'rowyel' : '';
+    return `<tr class="${cls}"><td><b>${esc(o.lsx)}</b></td><td>${esc(o.customer)}<br><span class="sub">${esc(o.title)}</span></td><td>${esc(o.due || '')}</td>` +
+      `<td><span class="mini"><i style="width:${o.pct}%"></i></span> ${o.pct}%</td><td>${tvStatus(o)}</td><td>${tvDetail(o)}</td></tr>`;
+  });
+  const now = new Date(), z = n => String(n).padStart(2, '0');
+  $('tv').innerHTML = `<div class="tvbox"><div class="tvtop"><h2>KHSX Nhà máy in bao bì</h2><span id="tvInfo" class="sub"></span></div>` +
+    `<div id="tvErr" class="msg hidden"></div>` +
+    `<table class="tvt"><thead><tr><th style="width:8%">LSX</th><th style="width:19%">Khách hàng / bài in</th><th style="width:7%">Giao</th><th style="width:11%">Tiến độ</th><th style="width:15%">Trạng thái</th><th>Chi tiết</th></tr></thead><tbody>${rows.join('')}</tbody></table>` +
+    (rows.length ? '' : '<div class="empty">Chưa có lệnh sản xuất nào.</div>') + '</div>';
+  state.tvStamp = `${z(now.getHours())}:${z(now.getMinutes())} ${z(now.getDate())}/${z(now.getMonth() + 1)}`;
+  tvPaginate();
+  showTvErr();
+}
+function tvPaginate() {
+  const body = document.querySelector('#tv tbody');
+  if (!body) return;
+  const trs = [...body.children];
+  trs.forEach(t => t.classList.remove('hidden'));
+  const box = $('tv').querySelector('.tvbox');
+  const head = document.querySelector('#tv thead');
+  const avail = innerHeight - body.getBoundingClientRect().top + scrollY - 28;
+  const pages = [[]];
+  let used = 0;
+  trs.forEach(t => {
+    const h = t.offsetHeight;
+    if (used + h > avail && pages[pages.length - 1].length) { pages.push([]); used = 0; }
+    pages[pages.length - 1].push(t); used += h;
+  });
+  state.tvPages = pages.length;
+  if (state.tvPage >= pages.length) state.tvPage = 0;
+  trs.forEach(t => t.classList.add('hidden'));
+  pages[state.tvPage].forEach(t => t.classList.remove('hidden'));
+  const info = $('tvInfo');
+  if (info) info.textContent = `Trang ${state.tvPage + 1}/${pages.length} • Cập nhật lúc ${state.tvStamp || ''}`;
+  clearInterval(tvPageTimer);
+  if (pages.length > 1) tvPageTimer = setInterval(() => { state.tvPage = (state.tvPage + 1) % state.tvPages; tvPaginate(); }, TV_PAGE_MS);
+}
+function showTvErr() {
+  const e = $('tvErr');
+  if (!e) return;
+  e.textContent = state.tvErr ? state.tvErr + ' Đang giữ số liệu lúc ' + (state.tvStamp || '') + ', sẽ thử lại sau.' : '';
+  e.classList.toggle('hidden', !state.tvErr);
+}
+async function tickTv() {
+  if (state.pending || Date.now() - lastSync < TV_REFRESH_MS) return;
+  lastSync = Date.now();
+  try {
+    const r = await api('getOrders', { active: true }, true);
+    state.tvErr = '';
+    applyOrders(r);
+  } catch (e) {
+    if (e.code === 'AUTH') return;
+    state.tvErr = 'Mất kết nối máy chủ.';
+    lastSync = Date.now() - TV_REFRESH_MS + 60000; // thử lại sau 1 phút
+    showTvErr();
+  }
+}
+addEventListener('resize', () => { if (state.user && state.user.role === 'Khach') tvPaginate(); });
+setInterval(checkVersion, 30 * 60 * 1000);
 /* ---------- Tự đăng xuất sau 1 giờ không thao tác, tự làm mới mỗi phút ---------- */
-function expired() { return state.token && Date.now() - lastActive > IDLE_MS; }
+function isViewer() { return (state.user ? state.user.role : store.get('role')) === 'Khach'; }
+function expired() { return state.token && !isViewer() && Date.now() - lastActive > IDLE_MS; }
 function touch() { lastActive = Date.now(); activeSinceSync = true; store.set('lastActive', String(lastActive)); }
 ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => {
   if (expired()) return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
   if (Date.now() - lastActive > 2000) touch();
 }, { passive: true, capture: true }));
 function tick() {
+  if (state.token && isViewer()) return tickTv();
   if (expired()) return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
   if (!state.user || state.dragging || document.hidden || state.pending || $('dlg').open || Date.now() - lastSync < 55000) return;
   const active = activeSinceSync;
