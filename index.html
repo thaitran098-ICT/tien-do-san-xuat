@@ -26,7 +26,7 @@ button:disabled{opacity:.55;cursor:default}
 .primary{background:var(--g);border-color:var(--gd);color:#fff}
 .danger{color:#b42318;border-color:#f0b4ae}
 .small{padding:6px 10px;font-size:13px}
-header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+header{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:8px 12px 8px 12px;padding:calc(8px + env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
 .bar{display:flex;align-items:center;gap:10px}
 .logo{width:34px;height:34px;border-radius:8px;background:#fff;object-fit:contain;padding:2px}
 .brand{flex:1;min-width:0}
@@ -36,8 +36,8 @@ header button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)
 nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto}
 nav button{white-space:nowrap;padding:5px 12px;font-size:13px}
 nav button.on{background:#fff;color:var(--g)}
-main{max-width:1500px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
-.auth{max-width:400px;margin:calc(28px + env(safe-area-inset-top)) auto;background:#fff;border:1px solid var(--line);border-top:5px solid var(--g);border-radius:12px;padding:20px}
+main{max-width:1500px;margin:0 auto;padding:12px 12px 90px 12px;padding:12px max(12px,env(safe-area-inset-right)) calc(90px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.auth{max-width:400px;margin:28px auto;margin:calc(28px + env(safe-area-inset-top)) auto;background:#fff;border:1px solid var(--line);border-top:5px solid var(--g);border-radius:12px;padding:20px}
 .auth h1{font-size:20px;margin:10px 0 14px;text-align:center}
 .auth .logo{display:block;margin:0 auto;width:64px;height:64px;border:1px solid var(--line)}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
@@ -54,12 +54,12 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .chips button{white-space:nowrap;border-radius:99px;padding:6px 12px;font-size:13px}
 .prio{display:inline-flex;gap:6px;margin:0 6px 0 0}
 .chips button.on{background:var(--g);border-color:var(--g);color:#fff}
-.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
 .tvbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
 .tvtop{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
-.tvtop h2{margin:0;font-size:clamp(20px,1.7vw,34px)}
-.tvt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(13px,1.02vw,22px)}
+.tvtop h2{margin:0;font-size:28px;font-size:clamp(20px,1.7vw,34px)}
+.tvt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;font-size:clamp(13px,1.02vw,22px)}
 .tvt th{background:#eef3fb;text-align:left;padding:8px 10px}
 .tvt td{padding:9px 10px;vertical-align:top;border-top:1px solid var(--line)}
 .tvt tr.rowyel td{background:#fef9c3}.tvt tr.rowred td{background:#fee2e2}
@@ -69,6 +69,11 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .bg.r{background:#fecaca;color:#991b1b}.bg.y{background:#fde68a;color:#854d0e}.bg.gr{background:#dcfce7;color:#166534}.bg.bl{background:#dbeafe;color:#1e40af}
 .mini{display:inline-block;width:3.2em;height:.5em;border-radius:99px;background:#e2e8f0;vertical-align:middle;overflow:hidden}.mini i{display:block;height:100%;background:var(--g)}
 body.tvmode main{max-width:none}
+.kn{margin:8px 0;padding:8px 10px;border:1px solid #bfd0ea;border-radius:10px;background:#f6f9ff}
+.kn label{margin:0 0 4px;font-size:13px}.kn textarea{min-height:56px;resize:vertical;font-size:15px}
+.kn .kr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.kn .cnt{font-size:12px;color:var(--mute)}
+.kn.ro{background:#fff;font-size:13.5px}.kn small{display:block;color:var(--mute);font-size:12px}
+.tvt .nt{color:#1e3a8a}
 .card.off{opacity:.65;border-style:dashed}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .lsx{font-weight:800;color:var(--gd)}
@@ -102,12 +107,12 @@ th{background:#e3ebf7;white-space:nowrap}
 .empty{text-align:center;color:var(--mute);padding:30px}
 .person{margin-bottom:8px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>select{flex:1 1 140px;width:auto}
-dialog{border:0;border-radius:14px;padding:18px;width:min(94vw,440px);max-height:88dvh;overflow:auto}
+dialog{border:0;border-radius:14px;padding:18px;width:94vw;max-width:440px;max-height:88vh;max-height:88dvh;overflow:auto}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog h3{margin:0 0 6px}
 .end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .checks{display:flex;gap:16px}.checks label{display:flex;gap:6px;align-items:center;font-size:15px}.checks input{width:20px;height:20px}
-#toast{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));margin:auto;max-width:460px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+#toast{position:fixed;left:12px;right:12px;bottom:14px;bottom:calc(14px + env(safe-area-inset-bottom));margin:auto;max-width:460px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 #busy{position:fixed;top:0;left:0;right:0;height:3px;z-index:30;background:linear-gradient(90deg,transparent,#facc15,transparent);background-size:50% 100%;animation:run 1s linear infinite}
 @keyframes run{from{background-position:-100% 0}to{background-position:200% 0}}
 </style>
@@ -162,8 +167,25 @@ dialog h3{margin:0 0 6px}
 <div id="toast" class="msg hidden" role="status"></div>
 
 <script>
+window.onerror = function (m, u, l) {
+  var d = document.getElementById('jsErr');
+  if (!d) { d = document.createElement('div'); d.id = 'jsErr'; d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#fef2f2;color:#991b1b;padding:8px 12px;font:14px sans-serif;border-top:2px solid #dc2626'; document.body.appendChild(d); }
+  d.textContent = 'Lỗi trình duyệt: ' + m + ' (dòng ' + l + '). Báo IT kèm dòng chữ này.';
+};
+</script>
+<script>
+"use strict";
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+};
 // Link máy chủ (/exec) nằm trong file config.js
-const APP_VER = '2026-12-13 v10';
+const APP_VER = '2026-12-20 v12';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -171,368 +193,474 @@ const SAUIN_GROUPS = ['Cán màng', 'Bế', 'UV', 'Máy dán', 'Thành phẩm'];
 const KHAU = ['Cắt', 'Trước in', 'Chế bản', 'In - G1', 'In - G2', 'In - Ko5', ...SAUIN_GROUPS.map(g => 'Sau in - ' + g), 'Sau in'];
 const ROLE_NAME = { Admin: 'Admin', ThanhVien: 'Nhân viên', Khach: 'Xem' };
 const RULES = [
-  ['Từ 8 ký tự', p => p.length >= 8],
-  ['Có chữ HOA', p => /\p{Lu}/u.test(p)],
-  ['Có chữ thường', p => /\p{Ll}/u.test(p)],
-  ['Có số', p => /\p{N}/u.test(p)],
-  ['Có ký tự đặc biệt (ví dụ @ # ! ?)', p => /[^\p{L}\p{N}\s]/u.test(p)]
+    ['Từ 8 ký tự', p => p.length >= 8],
+    ['Có chữ HOA', p => /\p{Lu}/u.test(p)],
+    ['Có chữ thường', p => /\p{Ll}/u.test(p)],
+    ['Có số', p => /\p{N}/u.test(p)],
+    ['Có ký tự đặc biệt (ví dụ @ # ! ?)', p => /[^\p{L}\p{N}\s]/u.test(p)]
 ];
 const $ = id => document.getElementById(id);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = v => String(v !== null && v !== void 0 ? v : '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = {
-  get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
-  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} }
+    get(k) { try {
+        return localStorage.getItem(k) || '';
+    }
+    catch (e) {
+        return '';
+    } },
+    set(k, v) { try {
+        v ? localStorage.setItem(k, v) : localStorage.removeItem(k);
+    }
+    catch (e) { } }
 };
 const state = { token: store.get('token'), user: null, orders: [], users: [], logs: [], tab: 'orders', filter: 'open', machine: '', registering: false, pending: 0, version: 0 };
 let lastActive = Number(store.get('lastActive')) || Date.now();
 let lastSync = Date.now();
 let activeSinceSync = false;
-
 /* ---------- Gọi máy chủ ---------- */
-async function api(action, data = {}, quiet = false) {
-  if (!/^https?:/.test(API_URL)) throw new Error('Web chưa được cấu hình link máy chủ. Hãy báo IT.');
-  if (!quiet) { state.pending++; $('busy').classList.remove('hidden'); }
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), action === 'importNow' ? 180000 : 45000);
-  const token = state.token;
-  try {
-    const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, token, ...data }), signal: ctrl.signal });
-    const out = await res.json();
-    if (!out.ok) {
-      const err = new Error(out.message || 'Thao tác thất bại.');
-      err.code = out.code;
-      if (out.code === 'AUTH' && token === state.token) signOut(out.message);
-      throw err;
-    }
-    return out;
-  } catch (e) {
-    if (e.name === 'AbortError') throw new Error('Mạng chậm, quá thời gian chờ. Tải lại để kiểm tra kết quả.');
-    if (e instanceof TypeError || e instanceof SyntaxError) throw new Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
-    throw e;
-  } finally {
-    clearTimeout(timer);
-    if (!quiet && --state.pending === 0) $('busy').classList.add('hidden');
-  }
+function api(action_1) {
+    return __awaiter(this, arguments, void 0, function* (action, data = {}, quiet = false) {
+        if (!/^https?:/.test(API_URL))
+            throw new Error('Web chưa được cấu hình link máy chủ. Hãy báo IT.');
+        if (!quiet) {
+            state.pending++;
+            $('busy').classList.remove('hidden');
+        }
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), action === 'importNow' ? 180000 : 45000);
+        const token = state.token;
+        try {
+            const res = yield fetch(API_URL, { method: 'POST', body: JSON.stringify(Object.assign({ action, token }, data)), signal: ctrl.signal });
+            const out = yield res.json();
+            if (!out.ok) {
+                const err = new Error(out.message || 'Thao tác thất bại.');
+                err.code = out.code;
+                if (out.code === 'AUTH' && token === state.token)
+                    signOut(out.message);
+                throw err;
+            }
+            return out;
+        }
+        catch (e) {
+            if (e.name === 'AbortError')
+                throw new Error('Mạng chậm, quá thời gian chờ. Tải lại để kiểm tra kết quả.');
+            if (e instanceof TypeError || e instanceof SyntaxError)
+                throw new Error('Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
+            throw e;
+        }
+        finally {
+            clearTimeout(timer);
+            if (!quiet && --state.pending === 0)
+                $('busy').classList.add('hidden');
+        }
+    });
 }
-
 let toastTimer;
 function toast(text, good) {
-  const t = $('toast');
-  t.textContent = text;
-  t.className = 'msg' + (good ? ' good' : '');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.add('hidden'), 5000);
+    const t = $('toast');
+    t.textContent = text;
+    t.className = 'msg' + (good ? ' good' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add('hidden'), 5000);
 }
-
 /* ---------- Hộp thoại ---------- */
 function dialog(html, onOk, okText = 'Đồng ý') {
-  const d = $('dlg');
-  d.innerHTML = `<form method="dialog">${html}<div id="dMsg" class="msg hidden"></div><div class="end"><button type="button" id="dNo">Đóng</button>${onOk ? `<button class="primary" id="dOk">${esc(okText)}</button>` : ''}</div></form>`;
-  $('dNo').onclick = () => d.close();
-  d.querySelector('form').onsubmit = async ev => {
-    ev.preventDefault();
-    const ok = $('dOk');
-    if (!ok || ok.disabled) return;
-    ok.disabled = true;
-    $('dMsg').classList.add('hidden');
-    try { await onOk(); d.close(); }
-    catch (e) { ok.disabled = false; $('dMsg').textContent = e.message; $('dMsg').classList.remove('hidden'); }
-  };
-  d.showModal();
+    const d = $('dlg');
+    d.innerHTML = `<form method="dialog">${html}<div id="dMsg" class="msg hidden"></div><div class="end"><button type="button" id="dNo">Đóng</button>${onOk ? `<button class="primary" id="dOk">${esc(okText)}</button>` : ''}</div></form>`;
+    $('dNo').onclick = () => d.close();
+    d.querySelector('form').onsubmit = (ev) => __awaiter(this, void 0, void 0, function* () {
+        ev.preventDefault();
+        const ok = $('dOk');
+        if (!ok || ok.disabled)
+            return;
+        ok.disabled = true;
+        $('dMsg').classList.add('hidden');
+        try {
+            yield onOk();
+            d.close();
+        }
+        catch (e) {
+            ok.disabled = false;
+            $('dMsg').textContent = e.message;
+            $('dMsg').classList.remove('hidden');
+        }
+    });
+    d.showModal();
 }
-
 /* ---------- Đăng nhập / đăng ký ---------- */
 function drawRules(listId, value) {
-  $(listId).innerHTML = RULES.map(([t, f]) => `<li class="${f(value) ? 'ok' : ''}">${t}</li>`).join('');
+    $(listId).innerHTML = RULES.map(([t, f]) => `<li class="${f(value) ? 'ok' : ''}">${t}</li>`).join('');
 }
 const strong = p => RULES.every(([, f]) => f(p));
-
 function setAuthMode(registering) {
-  state.registering = registering;
-  $('authTitle').textContent = registering ? 'Đăng ký tài khoản' : 'Đăng nhập';
-  $('authBtn').textContent = registering ? 'Đăng ký' : 'Đăng nhập';
-  $('authSwitch').textContent = registering ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký';
-  $('regOnly').classList.toggle('hidden', !registering);
-  $('pass').value = $('pass2').value = '';
-  $('name').value = registering ? '' : store.get('name');
-  authMsg('');
-  drawRules('rules', '');
+    state.registering = registering;
+    $('authTitle').textContent = registering ? 'Đăng ký tài khoản' : 'Đăng nhập';
+    $('authBtn').textContent = registering ? 'Đăng ký' : 'Đăng nhập';
+    $('authSwitch').textContent = registering ? 'Đã có tài khoản? Đăng nhập' : 'Chưa có tài khoản? Đăng ký';
+    $('regOnly').classList.toggle('hidden', !registering);
+    $('pass').value = $('pass2').value = '';
+    $('name').value = registering ? '' : store.get('name');
+    authMsg('');
+    drawRules('rules', '');
 }
 function authMsg(text, good) {
-  $('authMsg').textContent = text;
-  $('authMsg').className = 'msg' + (good ? ' good' : '') + (text ? '' : ' hidden');
+    $('authMsg').textContent = text;
+    $('authMsg').className = 'msg' + (good ? ' good' : '') + (text ? '' : ' hidden');
 }
-
-$('auth').onsubmit = async ev => {
-  ev.preventDefault();
-  const name = $('name').value.trim(), password = $('pass').value;
-  if (!name || !password) return authMsg('Nhập đủ tên đăng nhập và mật khẩu.');
-  if (state.registering) {
-    if (!strong(password)) return authMsg('Mật khẩu chưa đủ điều kiện.');
-    if (password !== $('pass2').value) return authMsg('Hai lần nhập mật khẩu không giống nhau.');
-  }
-  $('authBtn').disabled = true;
-  authMsg('Đang xử lý...', true);
-  try {
+$('auth').onsubmit = (ev) => __awaiter(void 0, void 0, void 0, function* () {
+    ev.preventDefault();
+    const name = $('name').value.trim(), password = $('pass').value;
+    if (!name || !password)
+        return authMsg('Nhập đủ tên đăng nhập và mật khẩu.');
     if (state.registering) {
-      const r = await api('register', { name, password });
-      store.set('name', name);
-      setAuthMode(false);
-      authMsg(r.message, true);
-    } else {
-      state.token = '';
-      const r = await api('login', { name, password });
-      state.token = r.token;
-      store.set('token', r.token);
-      store.set('name', r.user.name);
-      $('pass').value = '';
-      authMsg('');
-      state.tab = 'orders'; state.filter = 'open'; state.machine = ''; $('search').value = '';
-      touch();
-      applyOrders(r);
-      checkPending();
+        if (!strong(password))
+            return authMsg('Mật khẩu chưa đủ điều kiện.');
+        if (password !== $('pass2').value)
+            return authMsg('Hai lần nhập mật khẩu không giống nhau.');
     }
-  } catch (e) { authMsg(e.message); }
-  finally { $('authBtn').disabled = false; }
-};
+    $('authBtn').disabled = true;
+    authMsg('Đang xử lý...', true);
+    try {
+        if (state.registering) {
+            const r = yield api('register', { name, password });
+            store.set('name', name);
+            setAuthMode(false);
+            authMsg(r.message, true);
+        }
+        else {
+            state.token = '';
+            const r = yield api('login', { name, password });
+            state.token = r.token;
+            store.set('token', r.token);
+            store.set('name', r.user.name);
+            $('pass').value = '';
+            authMsg('');
+            state.tab = 'orders';
+            state.filter = 'open';
+            state.machine = '';
+            $('search').value = '';
+            touch();
+            applyOrders(r);
+            checkPending();
+        }
+    }
+    catch (e) {
+        authMsg(e.message);
+    }
+    finally {
+        $('authBtn').disabled = false;
+    }
+});
 $('authSwitch').onclick = () => setAuthMode(!state.registering);
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-show]');
-  if (!b) return;
-  const i = $(b.dataset.show);
-  i.type = i.type === 'password' ? 'text' : 'password';
-  b.textContent = i.type === 'password' ? 'Hiện' : 'Ẩn';
+    const b = e.target.closest('[data-show]');
+    if (!b)
+        return;
+    const i = $(b.dataset.show);
+    i.type = i.type === 'password' ? 'text' : 'password';
+    b.textContent = i.type === 'password' ? 'Hiện' : 'Ẩn';
 });
 $('pass').addEventListener('input', () => state.registering && drawRules('rules', $('pass').value));
-
 function signOut(message) {
-  state.token = ''; state.user = null; state.orders = []; state.users = []; state.logs = [];
-  state.version++;
-  store.set('token', '');
-  if ($('dlg').open) $('dlg').close();
-  $('list').innerHTML = $('users').innerHTML = $('history').innerHTML = '';
-  ['header', 'orders', 'tv', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
-  $('auth').classList.remove('hidden');
-  setAuthMode(false);
-  if (message) authMsg(message);
+    state.token = '';
+    state.user = null;
+    state.orders = [];
+    state.users = [];
+    state.logs = [];
+    state.version++;
+    store.set('token', '');
+    if ($('dlg').open)
+        $('dlg').close();
+    $('list').innerHTML = $('users').innerHTML = $('history').innerHTML = '';
+    ['header', 'orders', 'tv', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
+    $('auth').classList.remove('hidden');
+    setAuthMode(false);
+    if (message)
+        authMsg(message);
 }
 function logout() {
-  api('logout', {}, true).catch(() => {});
-  signOut();
+    api('logout', {}, true).catch(() => { });
+    signOut();
 }
-
 /* ---------- Danh sách lệnh ---------- */
 function applyOrders(r) {
-  if (!state.token) return;
-  state.user = r.user;
-  state.orders = r.orders;
-  lastSync = Date.now();
-  const admin = r.user.role === 'Admin';
-  const viewer = r.user.role === 'Khach';
-  store.set('role', r.user.role);
-  if (!admin) state.tab = 'orders';
-  $('auth').classList.add('hidden');
-  $('header').classList.remove('hidden');
-  $('who').textContent = r.user.name + ' • ' + (r.user.khau || ROLE_NAME[r.user.role]);
-  document.body.classList.toggle('tvmode', viewer);
-  $('tabs').classList.toggle('hidden', !admin);
-  ['newOrder', 'importBtn'].forEach(i => $(i).classList.toggle('hidden', !admin));
-  if (viewer) {
-    ['orders', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
-    $('tv').classList.remove('hidden');
-    state.tvErr = '';
-    drawTv();
-    return;
-  }
-  $('tv').classList.add('hidden');
-  showTab(state.tab, false);
-  render();
+    if (!state.token)
+        return;
+    state.user = r.user;
+    state.orders = r.orders;
+    lastSync = Date.now();
+    const admin = r.user.role === 'Admin';
+    const viewer = r.user.role === 'Khach';
+    store.set('role', r.user.role);
+    if (!admin)
+        state.tab = 'orders';
+    $('auth').classList.add('hidden');
+    $('header').classList.remove('hidden');
+    $('who').textContent = r.user.name + ' • ' + (r.user.khau || ROLE_NAME[r.user.role]);
+    document.body.classList.toggle('tvmode', viewer);
+    $('tabs').classList.toggle('hidden', !admin);
+    ['newOrder', 'importBtn'].forEach(i => $(i).classList.toggle('hidden', !admin));
+    if (viewer) {
+        ['orders', 'users', 'history'].forEach(i => $(i).classList.add('hidden'));
+        $('tv').classList.remove('hidden');
+        state.tvErr = '';
+        drawTv();
+        return;
+    }
+    $('tv').classList.add('hidden');
+    showTab(state.tab, false);
+    render();
 }
-
 function filters() {
-  const list = [];
-  list.push(['open', 'Đang làm', o => !o.hidden && !o.done], ['done', 'Đã xong', o => !o.hidden && o.done], ['all', 'Tất cả', o => !o.hidden]);
-  if (state.user.role === 'Admin') list.push(['hidden', 'Đã ẩn', o => o.hidden]);
-  return list;
+    const list = [];
+    list.push(['open', 'Đang làm', o => !o.hidden && !o.done], ['done', 'Đã xong', o => !o.hidden && o.done], ['all', 'Tất cả', o => !o.hidden]);
+    if (state.user.role === 'Admin')
+        list.push(['hidden', 'Đã ẩn', o => o.hidden]);
+    return list;
 }
-
 const STAGE_ORDER = ['Cat', 'Truoc', 'CheBan', 'In', 'SauIn'];
 function ownStageIdx(u) {
-  if (u.role !== 'ThanhVien') return 4;
-  return u.khau === 'Cắt' ? 0 : u.khau === 'Trước in' ? 1 : u.khau === 'Chế bản' ? 2 : u.khau.startsWith('In - ') ? 3 : 4;
+    if (u.role !== 'ThanhVien')
+        return 4;
+    return u.khau === 'Cắt' ? 0 : u.khau === 'Trước in' ? 1 : u.khau === 'Chế bản' ? 2 : u.khau.startsWith('In - ') ? 3 : 4;
 }
 /** Nhân viên chỉ thấy thẻ của khâu mình và các khâu trước đó; máy in chỉ thấy máy mình, nhóm sau in chỉ thấy nhóm mình */
 function visibleSteps(o) {
-  const u = state.user, own = ownStageIdx(u);
-  return o.steps.map((s, i) => [s, i]).filter(([s]) => {
-    if (u.role !== 'ThanhVien') return true;
-    if (STAGE_ORDER.indexOf(s.stage) > own) return false;
-    if (s.stage === 'In' && u.khau.startsWith('In - ')) return s.machine === u.khau.slice(5);
-    if (s.stage === 'SauIn') return s.khau === u.khau || s.khau === 'Sau in';
-    return true;
-  });
+    const u = state.user, own = ownStageIdx(u);
+    return o.steps.map((s, i) => [s, i]).filter(([s]) => {
+        if (u.role !== 'ThanhVien')
+            return true;
+        if (STAGE_ORDER.indexOf(s.stage) > own)
+            return false;
+        if (s.stage === 'In' && u.khau.startsWith('In - '))
+            return s.machine === u.khau.slice(5);
+        if (s.stage === 'SauIn')
+            return s.khau === u.khau || s.khau === 'Sau in';
+        return true;
+    });
 }
 function tileHtml(o, s, i) {
-  const hint = s.done ? ([s.by, s.at].filter(Boolean).join(' • ') || 'Đã xong') : (s.can === 'done' ? 'Bấm để hoàn thành' : 'Chưa xong');
-  let extra = '';
-  if (s.can === 'undo') extra = 'Bấm lại để hủy';
-  else if (s.mine && s.why && !s.done && (state.user.role !== 'Admin' || (s.stage === 'In' && !s.machine))) extra = '🔒 ' + s.why;
-  const body = `<b>${s.done ? '✓ ' : ''}${esc(s.label)}</b><small>${esc(hint)}</small>${extra ? `<small>${esc(extra)}</small>` : ''}`;
-  const cls = 'step' + (s.done ? ' done' : '');
-  return s.can
-    ? `<button type="button" class="${cls} can" data-do="step" data-o="${state.orders.indexOf(o)}" data-s="${i}">${body}</button>`
-    : `<div class="${cls}">${body}</div>`;
+    const hint = s.done ? ([s.by, s.at].filter(Boolean).join(' • ') || 'Đã xong') : (s.can === 'done' ? 'Bấm để hoàn thành' : 'Chưa xong');
+    let extra = '';
+    if (s.can === 'undo')
+        extra = 'Bấm lại để hủy';
+    else if (s.mine && s.why && !s.done && (state.user.role !== 'Admin' || (s.stage === 'In' && !s.machine)))
+        extra = '🔒 ' + s.why;
+    const body = `<b>${s.done ? '✓ ' : ''}${esc(s.label)}</b><small>${esc(hint)}</small>${extra ? `<small>${esc(extra)}</small>` : ''}`;
+    const cls = 'step' + (s.done ? ' done' : '');
+    return s.can
+        ? `<button type="button" class="${cls} can" data-do="step" data-o="${state.orders.indexOf(o)}" data-s="${i}">${body}</button>`
+        : `<div class="${cls}">${body}</div>`;
 }
 const NOTE_PRESETS = ['Chờ vật tư', 'Máy hỏng', 'Chờ duyệt mẫu', 'Chờ khâu trước', 'Chờ khách xác nhận'];
 const NOTE_OTHER = 'Lý do khác';
 const noteHtml = o => o.note ? `<div class="note">📝 ${esc(o.note.text)}<small>${esc([o.note.by, o.note.at].filter(Boolean).join(' • '))}</small></div>` : '';
 const noteBtn = o => state.user.role === 'Admin' || state.user.role === 'ThanhVien'
-  ? `<button class="small" data-do="note" data-o="${state.orders.indexOf(o)}">📝 Ghi chú</button>` : '';
+    ? `<button class="small" data-do="note" data-o="${state.orders.indexOf(o)}">📝 Ghi chú</button>` : '';
+const knHtml = o => (o.kn || []).map(x => x.edit
+    ? `<div class="kn"><label>✎ Ghi chú khâu ${esc(x.label)} (tối đa 200 ký tự)</label><textarea maxlength="200" rows="2" data-kn="${esc(o.lsx)}|${esc(x.k)}">${esc(x.text)}</textarea><div class="kr"><span class="cnt">${x.text.length}/200</span><button class="small primary" data-do="knsave" data-o="${state.orders.indexOf(o)}" data-k="${esc(x.k)}">Lưu</button></div>${x.text ? `<small>${esc([x.by, x.at].filter(Boolean).join(' • '))}</small>` : ''}</div>`
+    : x.text ? `<div class="kn ro"><b>✎ ${esc(x.label)}:</b> ${esc(x.text)}<small>${esc([x.by, x.at].filter(Boolean).join(' • '))}</small></div>` : '').join('');
 const warnHtml = o => state.user.role === 'Admin' && o.warn ? `<div class="why">⚠ ${esc(o.warn)}</div>` : '';
 const hideBtn = o => state.user.role === 'Admin'
-  ? `<button class="small" data-do="hide" data-o="${state.orders.indexOf(o)}">${o.hidden ? 'Bỏ ẩn' : 'Ẩn'}</button>` : '';
+    ? `<button class="small" data-do="hide" data-o="${state.orders.indexOf(o)}">${o.hidden ? 'Bỏ ẩn' : 'Ẩn'}</button>` : '';
 const progress = o => `<span class="tag ${o.done ? 'full' : ''}">${o.steps.filter(s => s.done).length}/${o.steps.length}</span>`;
-
 const prioBtns = o => state.user.role === 'Admin'
-  ? `<span class="prio"><button class="small" data-do="top" title="Đưa lên đầu (ưu tiên)">⭐ Ưu tiên</button><button class="small" data-do="up" title="Lên 1 vị trí">▲</button><button class="small" data-do="down" title="Xuống 1 vị trí">▼</button></span>` : '';
+    ? `<span class="prio"><button class="small" data-do="top" title="Đưa lên đầu (ưu tiên)">⭐ Ưu tiên</button><button class="small" data-do="up" title="Lên 1 vị trí">▲</button><button class="small" data-do="down" title="Xuống 1 vị trí">▼</button></span>` : '';
 function cardHtml(o) {
-  return `<article class="card ${o.hidden ? 'off' : ''}">
+    return `<article class="card ${o.hidden ? 'off' : ''}">
     <div class="top"><span class="lsx">${esc(o.lsx)}</span><span><span class="tag">${esc(o.machineText || 'Chưa gán máy')}</span> ${progress(o)}</span></div>
     <div class="title">${esc(o.title)}</div>
     <div class="meta">${esc(o.customer)}${o.contract ? ' • ' + esc(o.contract) : ''}</div>
     <div class="due">Ngày giao: <b class="red">${esc(o.due || 'chưa có')}</b></div>${warnHtml(o)}${noteHtml(o)}
     <div class="actions" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px">${prioBtns(o)}${noteBtn(o)}${hideBtn(o)}</div>
     <div class="steps">${visibleSteps(o).map(([s, i]) => tileHtml(o, s, i)).join('')}</div>
+    ${knHtml(o)}
     <div class="foot"><details><summary>Yêu cầu kỹ thuật</summary><div class="spec">${esc(o.spec || 'Không có')}</div></details></div>
   </article>`;
 }
-
 function tableHtml(list) {
-  const keys = STAGE_ORDER.filter((k, i) => i <= ownStageIdx(state.user));
-  const names = { Cat: 'Cắt', Truoc: 'Trước in', CheBan: 'Chế bản', In: 'In', SauIn: 'Sau in' };
-  const cell = (o, key) => '<td>' + visibleSteps(o).filter(([s]) => s.stage === key).map(([s, i]) => tileHtml(o, s, i)).join('') + '</td>';
-  return `<div class="scroll"><table class="orders"><thead><tr><th>Lệnh SX</th><th>Khách hàng / Bài in</th><th>Máy / Giao</th>${keys.map(k => `<th>${names[k]}</th>`).join('')}</tr></thead><tbody>${list.map(o => `
+    const keys = STAGE_ORDER.filter((k, i) => i <= ownStageIdx(state.user));
+    const names = { Cat: 'Cắt', Truoc: 'Trước in', CheBan: 'Chế bản', In: 'In', SauIn: 'Sau in' };
+    const cell = (o, key) => '<td>' + visibleSteps(o).filter(([s]) => s.stage === key).map(([s, i]) => tileHtml(o, s, i)).join('') + '</td>';
+    return `<div class="scroll"><table class="orders"><thead><tr><th>Lệnh SX</th><th>Khách hàng / Bài in</th><th>Máy / Giao</th>${keys.map(k => `<th>${names[k]}</th>`).join('')}</tr></thead><tbody>${list.map(o => `
     <tr class="${o.hidden ? 'meta' : ''}" data-key="${esc(o.lsx)}">
       <td><div class="lsx">${esc(o.lsx)}</div><div class="meta">${esc(o.contract)}</div><div style="margin:4px 0">${progress(o)}</div>${prioBtns(o)}${noteBtn(o)}${hideBtn(o)}</td>
-      <td style="min-width:200px"><div class="title" style="margin-top:0">${esc(o.title)}</div><div class="meta">${esc(o.customer)}</div>${warnHtml(o)}${noteHtml(o)}<details data-k="${esc(o.lsx)}"><summary>Yêu cầu kỹ thuật</summary><div class="spec">${esc(o.spec || 'Không có')}</div></details></td>
+      <td style="min-width:200px"><div class="title" style="margin-top:0">${esc(o.title)}</div><div class="meta">${esc(o.customer)}</div>${warnHtml(o)}${noteHtml(o)}${knHtml(o)}<details data-k="${esc(o.lsx)}"><summary>Yêu cầu kỹ thuật</summary><div class="spec">${esc(o.spec || 'Không có')}</div></details></td>
       <td><span class="tag">${esc(o.machineText || 'Chưa gán')}</span><div class="due red">${esc(o.due || '')}</div></td>
       ${keys.map(k => cell(o, k)).join('')}
     </tr>`).join('')}</tbody></table></div>`;
 }
-
 const wide = matchMedia('(min-width:1000px)');
 wide.addEventListener('change', () => state.user && render());
-
 function render() {
-  const all = filters();
-  if (!all.some(f => f[0] === state.filter)) state.filter = 'open';
-  const byMachine = o => !state.machine || o.machines.includes(state.machine);
-  $('chips').innerHTML = all.map(([k, t, f]) => `<button data-do="filter" data-v="${k}" class="${state.filter === k ? 'on' : ''}">${t} (${state.orders.filter(o => byMachine(o) && f(o)).length})</button>`).join('') +
-    (state.user.role !== 'Admin' ? '' : ['G1', 'G2', 'Ko5'].map(m => `<button data-do="machine" data-v="${m}" class="${state.machine === m ? 'on' : ''}">Máy ${m}</button>`).join(''));
-  const q = $('search').value.trim().toLowerCase();
-  const test = all.find(f => f[0] === state.filter)[2];
-  const list = state.orders.filter(o => test(o) && byMachine(o) &&
-    (!q || [o.lsx, o.contract, o.customer, o.title, o.spec, o.machineText].join(' ').toLowerCase().includes(q)));
-  // Giữ trạng thái đang mở của "Yêu cầu kỹ thuật" khi tự làm mới
-  const open = new Set([...$('list').querySelectorAll('details[open]')].map(d => d.closest('[data-key]')?.dataset.key || d.dataset.k));
-  if (!list.length) {
-    const total = state.orders.length;
-    const hiddenN = state.orders.filter(o => o.hidden).length;
-    const doneN = state.orders.filter(o => !o.hidden && o.done).length;
-    let hint = 'Không có lệnh phù hợp bộ lọc hiện tại.';
-    if (!total) hint = 'Không có lệnh nào từ máy chủ. Kiểm tra tab DonHang và quyền đăng nhập.';
-    else if (state.filter === 'open' && (hiddenN || doneN))
-      hint = `Đang làm trống. Có ${doneN} lệnh đã xong và ${hiddenN} lệnh ẩn — thử tab Tất cả hoặc Đã ẩn.`;
-    else if (state.filter !== 'all' && total)
-      hint = `Không có lệnh ở tab này (tổng ${total} lệnh trên máy chủ). Thử tab Tất cả.`;
-    $('list').innerHTML = `<div class="empty">${hint}</div>`;
-  } else {
-    $('list').innerHTML = wide.matches ? tableHtml(list)
-      : `<div class="cards">${list.map(o => `<div data-key="${esc(o.lsx)}" style="min-width:0">${cardHtml(o)}</div>`).join('')}</div>`;
-  }
-  $('list').querySelectorAll('details').forEach(d => { if (open.has(d.closest('[data-key]')?.dataset.key || d.dataset.k)) d.open = true; });
+    const all = filters();
+    if (!all.some(f => f[0] === state.filter))
+        state.filter = 'open';
+    const byMachine = o => !state.machine || o.machines.includes(state.machine);
+    $('chips').innerHTML = all.map(([k, t, f]) => `<button data-do="filter" data-v="${k}" class="${state.filter === k ? 'on' : ''}">${t} (${state.orders.filter(o => byMachine(o) && f(o)).length})</button>`).join('') +
+        (state.user.role !== 'Admin' ? '' : ['G1', 'G2', 'Ko5'].map(m => `<button data-do="machine" data-v="${m}" class="${state.machine === m ? 'on' : ''}">Máy ${m}</button>`).join(''));
+    const q = $('search').value.trim().toLowerCase();
+    const test = all.find(f => f[0] === state.filter)[2];
+    const list = state.orders.filter(o => test(o) && byMachine(o) &&
+        (!q || [o.lsx, o.contract, o.customer, o.title, o.spec, o.machineText].join(' ').toLowerCase().includes(q)));
+    // Giữ trạng thái đang mở của "Yêu cầu kỹ thuật" khi tự làm mới
+    const open = new Set([...$('list').querySelectorAll('details[open]')].map(d => { var _a; return ((_a = d.closest('[data-key]')) === null || _a === void 0 ? void 0 : _a.dataset.key) || d.dataset.k; }));
+    // Giữ chữ đang gõ dở trong ô ghi chú khâu khi tự làm mới
+    const keep = {};
+    $('list').querySelectorAll('textarea[data-kn]').forEach(t => { if (t.value !== t.defaultValue)
+        keep[t.dataset.kn] = [t.value, t === document.activeElement]; });
+    if (!list.length) {
+        const total = state.orders.length;
+        const hiddenN = state.orders.filter(o => o.hidden).length;
+        const doneN = state.orders.filter(o => !o.hidden && o.done).length;
+        let hint = 'Không có lệnh phù hợp bộ lọc hiện tại.';
+        if (!total)
+            hint = 'Không có lệnh nào từ máy chủ. Kiểm tra tab DonHang và quyền đăng nhập.';
+        else if (state.filter === 'open' && (hiddenN || doneN))
+            hint = `Đang làm trống. Có ${doneN} lệnh đã xong và ${hiddenN} lệnh ẩn — thử tab Tất cả hoặc Đã ẩn.`;
+        else if (state.filter !== 'all' && total)
+            hint = `Không có lệnh ở tab này (tổng ${total} lệnh trên máy chủ). Thử tab Tất cả.`;
+        $('list').innerHTML = `<div class="empty">${hint}</div>`;
+    }
+    else {
+        $('list').innerHTML = wide.matches ? tableHtml(list)
+            : `<div class="cards">${list.map(o => `<div data-key="${esc(o.lsx)}" style="min-width:0">${cardHtml(o)}</div>`).join('')}</div>`;
+    }
+    $('list').querySelectorAll('textarea[data-kn]').forEach(t => {
+        const k = keep[t.dataset.kn];
+        if (!k)
+            return;
+        t.value = k[0];
+        t.parentElement.querySelector('.cnt').textContent = k[0].length + '/200';
+        if (k[1])
+            t.focus();
+    });
+    $('list').querySelectorAll('details').forEach(d => { var _a; if (open.has(((_a = d.closest('[data-key]')) === null || _a === void 0 ? void 0 : _a.dataset.key) || d.dataset.k))
+        d.open = true; });
 }
 $('search').oninput = () => render();
-
-async function send(action, data) {
-  const v = ++state.version;
-  const r = await api(action, data);
-  if (v === state.version) applyOrders(r);
-  else refresh(true);
-  return r;
+$('list').addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset && t.dataset.kn)
+        t.parentElement.querySelector('.cnt').textContent = t.value.length + '/200';
+});
+function send(action, data) {
+    return __awaiter(this, void 0, void 0, function* () {
+        const v = ++state.version;
+        const r = yield api(action, data);
+        if (v === state.version)
+            applyOrders(r);
+        else
+            refresh(true);
+        return r;
+    });
 }
-async function refresh(active) {
-  if (!state.token) return;
-  const v = state.version;
-  try {
-    const r = await api('getOrders', { active }, !active);
-    if (v === state.version) applyOrders(r);
-  } catch (e) { if (active && e.code !== 'AUTH') toast(e.message); }
+function refresh(active) {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (!state.token)
+            return;
+        const v = state.version;
+        try {
+            const r = yield api('getOrders', { active }, !active);
+            if (v === state.version)
+                applyOrders(r);
+        }
+        catch (e) {
+            if (active && e.code !== 'AUTH')
+                toast(e.message);
+        }
+    });
 }
-
 $('list').onclick = e => {
-  const b = e.target.closest('[data-do]');
-  if (!b) return;
-  const act = b.dataset.do;
-  if (act === 'top' || act === 'up' || act === 'down') {
-    const el = b.closest('[data-key]'), sibs = [...el.parentElement.children].filter(c => c.dataset.key !== undefined), i = sibs.indexOf(el);
-    const key = el.dataset.key;
-    let body;
-    if (act === 'down') body = i < sibs.length - 1 ? { lsx: key, after: sibs[i + 1].dataset.key } : null;
-    else body = i > 0 ? { lsx: key, before: sibs[act === 'top' ? 0 : i - 1].dataset.key } : null;
-    if (!body) return toast(act === 'down' ? 'Đã ở cuối danh sách.' : 'Đã ở đầu danh sách.');
-    if (b.disabled) return;
-    b.disabled = true;
-    send('moveOrder', body).then(() => toast(act === 'top' ? 'Đã đưa ' + key + ' lên đầu.' : 'Đã đổi thứ tự.', true)).catch(e => { toast(e.message); b.disabled = false; });
-    return;
-  }
-  const o = state.orders[b.dataset.o];
-  if (b.dataset.do === 'step') {
-    const s = o.steps[b.dataset.s];
-    if (b.disabled) return;
-    b.disabled = true;
-    send('setStep', { lsx: o.lsx, stage: s.stage, machine: s.machine, group: s.group || '', done: s.can === 'done' })
-      .then(() => toast((s.can === 'done' ? 'Đã hoàn thành ' : 'Đã hủy ') + s.label + ' • ' + o.lsx, true))
-      .catch(e => { toast(e.message); b.disabled = false; });
-  } else if (b.dataset.do === 'note') {
-    const cur = o.note ? o.note.text : '';
-    const sel = cur ? (NOTE_PRESETS.includes(cur) ? cur : NOTE_OTHER) : '';
-    dialog(`<h3>Ghi chú lệnh ${esc(o.lsx)}</h3>
+    const b = e.target.closest('[data-do]');
+    if (!b)
+        return;
+    const act = b.dataset.do;
+    if (act === 'top' || act === 'up' || act === 'down') {
+        const el = b.closest('[data-key]'), sibs = [...el.parentElement.children].filter(c => c.dataset.key !== undefined), i = sibs.indexOf(el);
+        const key = el.dataset.key;
+        let body;
+        if (act === 'down')
+            body = i < sibs.length - 1 ? { lsx: key, after: sibs[i + 1].dataset.key } : null;
+        else
+            body = i > 0 ? { lsx: key, before: sibs[act === 'top' ? 0 : i - 1].dataset.key } : null;
+        if (!body)
+            return toast(act === 'down' ? 'Đã ở cuối danh sách.' : 'Đã ở đầu danh sách.');
+        if (b.disabled)
+            return;
+        b.disabled = true;
+        send('moveOrder', body).then(() => toast(act === 'top' ? 'Đã đưa ' + key + ' lên đầu.' : 'Đã đổi thứ tự.', true)).catch(e => { toast(e.message); b.disabled = false; });
+        return;
+    }
+    const o = state.orders[b.dataset.o];
+    if (b.dataset.do === 'step') {
+        const s = o.steps[b.dataset.s];
+        if (b.disabled)
+            return;
+        b.disabled = true;
+        send('setStep', { lsx: o.lsx, stage: s.stage, machine: s.machine, group: s.group || '', done: s.can === 'done' })
+            .then(() => toast((s.can === 'done' ? 'Đã hoàn thành ' : 'Đã hủy ') + s.label + ' • ' + o.lsx, true))
+            .catch(e => { toast(e.message); b.disabled = false; });
+    }
+    else if (b.dataset.do === 'knsave') {
+        const ta = b.closest('.kn').querySelector('textarea');
+        if (b.disabled)
+            return;
+        b.disabled = true;
+        send('setKhauNote', { lsx: o.lsx, k: b.dataset.k, note: ta.value.trim() })
+            .then(() => toast('Đã lưu ghi chú khâu • ' + o.lsx, true))
+            .catch(e => { toast(e.message); b.disabled = false; });
+    }
+    else if (b.dataset.do === 'note') {
+        const cur = o.note ? o.note.text : '';
+        const sel = cur ? (NOTE_PRESETS.includes(cur) ? cur : NOTE_OTHER) : '';
+        dialog(`<h3>Ghi chú lệnh ${esc(o.lsx)}</h3>
       <label>Lý do</label>
       <select id="nPre"><option value="">-- Chọn lý do --</option>${[...NOTE_PRESETS, NOTE_OTHER].map(p => `<option ${p === sel ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
       <div id="nBox" class="${sel === NOTE_OTHER ? '' : 'hidden'}"><label>Nội dung (tối đa 120 ký tự)</label><input id="nTxt" maxlength="120" value="${esc(sel === NOTE_OTHER ? cur : '')}"></div>
-      ${cur ? '<button type="button" class="small danger" id="nDel" style="margin-top:10px">Xóa ghi chú</button>' : ''}`,
-      async () => {
-        const pre = $('nPre').value;
-        if (!pre) throw new Error('Hãy chọn lý do.');
-        const t = pre === NOTE_OTHER ? $('nTxt').value.trim() : pre;
-        if (!t) throw new Error('Hãy nhập nội dung cho "' + NOTE_OTHER + '".');
-        await send('setNote', { lsx: o.lsx, note: t });
-        toast('Đã lưu ghi chú.', true);
-      }, 'Lưu');
-    $('nPre').onchange = () => {
-      const other = $('nPre').value === NOTE_OTHER;
-      $('nBox').classList.toggle('hidden', !other);
-      if (other) $('nTxt').focus();
-    };
-    if ($('nDel')) $('nDel').onclick = async () => {
-      try { await send('setNote', { lsx: o.lsx, note: '' }); $('dlg').close(); toast('Đã xóa ghi chú.', true); }
-      catch (e) { toast(e.message); }
-    };
-  } else if (b.dataset.do === 'hide') {
-    const hidden = !o.hidden;
-    dialog(`<h3>${hidden ? 'Ẩn' : 'Bỏ ẩn'} lệnh ${esc(o.lsx)}?</h3><p>${hidden ? 'Lệnh chỉ ẩn trên web, dữ liệu trên sheet vẫn giữ nguyên.' : 'Lệnh sẽ hiện lại cho mọi người.'}</p>`,
-      () => send('setHidden', { lsx: o.lsx, hidden }));
-  }
+      ${cur ? '<button type="button" class="small danger" id="nDel" style="margin-top:10px">Xóa ghi chú</button>' : ''}`, () => __awaiter(void 0, void 0, void 0, function* () {
+            const pre = $('nPre').value;
+            if (!pre)
+                throw new Error('Hãy chọn lý do.');
+            const t = pre === NOTE_OTHER ? $('nTxt').value.trim() : pre;
+            if (!t)
+                throw new Error('Hãy nhập nội dung cho "' + NOTE_OTHER + '".');
+            yield send('setNote', { lsx: o.lsx, note: t });
+            toast('Đã lưu ghi chú.', true);
+        }), 'Lưu');
+        $('nPre').onchange = () => {
+            const other = $('nPre').value === NOTE_OTHER;
+            $('nBox').classList.toggle('hidden', !other);
+            if (other)
+                $('nTxt').focus();
+        };
+        if ($('nDel'))
+            $('nDel').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
+                try {
+                    yield send('setNote', { lsx: o.lsx, note: '' });
+                    $('dlg').close();
+                    toast('Đã xóa ghi chú.', true);
+                }
+                catch (e) {
+                    toast(e.message);
+                }
+            });
+    }
+    else if (b.dataset.do === 'hide') {
+        const hidden = !o.hidden;
+        dialog(`<h3>${hidden ? 'Ẩn' : 'Bỏ ẩn'} lệnh ${esc(o.lsx)}?</h3><p>${hidden ? 'Lệnh chỉ ẩn trên web, dữ liệu trên sheet vẫn giữ nguyên.' : 'Lệnh sẽ hiện lại cho mọi người.'}</p>`, () => send('setHidden', { lsx: o.lsx, hidden }));
+    }
 };
 $('chips').onclick = e => {
-  const b = e.target.closest('[data-do]');
-  if (!b) return;
-  if (b.dataset.do === 'filter') state.filter = b.dataset.v;
-  else state.machine = state.machine === b.dataset.v ? '' : b.dataset.v;
-  render();
+    const b = e.target.closest('[data-do]');
+    if (!b)
+        return;
+    if (b.dataset.do === 'filter')
+        state.filter = b.dataset.v;
+    else
+        state.machine = state.machine === b.dataset.v ? '' : b.dataset.v;
+    render();
 };
-
 $('newOrder').onclick = () => dialog(`<h3>Tạo LSX</h3>
   <label>Số lệnh SX *</label><input id="oLsx">
   <label>Số hợp đồng</label><input id="oHd">
@@ -541,69 +669,97 @@ $('newOrder').onclick = () => dialog(`<h3>Tạo LSX</h3>
   <label>Máy in *</label><div class="checks">${['G1', 'G2', 'Ko5'].map(m => `<label><input type="checkbox" name="m" value="${m}">${m}</label>`).join('')}</div>
   <label>Công đoạn sau in</label><div class="checks" style="flex-wrap:wrap">${SAUIN_GROUPS.map(g => `<label><input type="checkbox" name="g" value="${g}">${g}</label>`).join('')}</div>
   <label>Ngày giao</label><input id="oDue" type="date">
-  <label>Yêu cầu kỹ thuật</label><textarea id="oSpec" rows="3"></textarea>`,
-  async () => {
-    await send('createOrder', { order: {
-      lsx: $('oLsx').value, contract: $('oHd').value, customer: $('oKh').value, title: $('oTen').value,
-      machines: [...document.querySelectorAll('input[name=m]:checked')].map(i => i.value),
-      groups: [...document.querySelectorAll('input[name=g]:checked')].map(i => i.value),
-      due: $('oDue').value, spec: $('oSpec').value } });
+  <label>Yêu cầu kỹ thuật</label><textarea id="oSpec" rows="3"></textarea>`, () => __awaiter(void 0, void 0, void 0, function* () {
+    yield send('createOrder', { order: {
+            lsx: $('oLsx').value, contract: $('oHd').value, customer: $('oKh').value, title: $('oTen').value,
+            machines: [...document.querySelectorAll('input[name=m]:checked')].map(i => i.value),
+            groups: [...document.querySelectorAll('input[name=g]:checked')].map(i => i.value),
+            due: $('oDue').value, spec: $('oSpec').value
+        } });
     toast('Đã tạo lệnh.', true);
-  }, 'Lưu');
-
-$('importBtn').onclick = async () => {
-  const b = $('importBtn');
-  b.disabled = true; b.textContent = 'Đang quét...';
-  try {
-    const r = await send('importNow', {});
-    const s = r.summary || {};
-    const warns = s.warnings || [];
-    const errs = s.errors || [];
-    const scanned = s.scanned || 0;
-    const created = (s.created || []).length;
-    if (errs.length || warns.length) {
-      dialog(`<h3>Quét ${scanned} file — nhập ${s.imported || 0}${created ? ` (mới ${created})` : ''}${errs.length ? ', có lỗi' : ''}</h3>` +
-        (errs.length ? `<p>${errs.map(esc).join('<br>')}</p>` : '') +
-        (warns.length ? `<p class="meta">⚠ ${warns.map(esc).join('<br>⚠ ')}</p>` : '') +
-        `<p class="meta">File lỗi nằm trong thư mục Drive "LSX Lỗi". File OK đã chuyển sang "LSX Đã nhập".</p>`);
-    } else {
-      toast(s.imported ? `Đã nhập ${s.imported} file LSX${created ? ` (${created} lệnh mới)` : ''}.` : 'Không có file Excel mới trong thư mục "LSX Mới".', true);
+}), 'Lưu');
+$('importBtn').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
+    const b = $('importBtn');
+    b.disabled = true;
+    b.textContent = 'Đang quét...';
+    try {
+        const r = yield send('importNow', {});
+        const s = r.summary || {};
+        const warns = s.warnings || [];
+        const errs = s.errors || [];
+        const scanned = s.scanned || 0;
+        const created = (s.created || []).length;
+        if (errs.length || warns.length) {
+            dialog(`<h3>Quét ${scanned} file — nhập ${s.imported || 0}${created ? ` (mới ${created})` : ''}${errs.length ? ', có lỗi' : ''}</h3>` +
+                (errs.length ? `<p>${errs.map(esc).join('<br>')}</p>` : '') +
+                (warns.length ? `<p class="meta">⚠ ${warns.map(esc).join('<br>⚠ ')}</p>` : '') +
+                `<p class="meta">File lỗi nằm trong thư mục Drive "LSX Lỗi". File OK đã chuyển sang "LSX Đã nhập".</p>`);
+        }
+        else {
+            toast(s.imported ? `Đã nhập ${s.imported} file LSX${created ? ` (${created} lệnh mới)` : ''}.` : 'Không có file Excel mới trong thư mục "LSX Mới".', true);
+        }
+        yield refresh(true);
     }
-    await refresh(true);
-  } catch (e) { toast(e.message); }
-  finally { b.disabled = false; b.textContent = 'Nhập LSX'; }
-};
-
+    catch (e) {
+        toast(e.message);
+    }
+    finally {
+        b.disabled = false;
+        b.textContent = 'Nhập LSX';
+    }
+});
 /* ---------- Admin: tài khoản và lịch sử ---------- */
-async function showTab(tab, load = true) {
-  state.tab = tab;
-  ['orders', 'users', 'history'].forEach(i => $(i).classList.toggle('hidden', i !== tab));
-  document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
-  if (!load || tab === 'orders') return;
-  $(tab).innerHTML = '<div class="empty">Đang tải...</div>';
-  try {
-    if (tab === 'users') { state.users = (await api('listUsers')).users; drawUsers(); }
-    else { state.logs = (await api('getHistory')).logs; drawHistory(); }
-  } catch (e) { if (state.token) $(tab).innerHTML = `<div class="msg">${esc(e.message)}</div>`; }
+function showTab(tab_1) {
+    return __awaiter(this, arguments, void 0, function* (tab, load = true) {
+        state.tab = tab;
+        ['orders', 'users', 'history'].forEach(i => $(i).classList.toggle('hidden', i !== tab));
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+        if (!load || tab === 'orders')
+            return;
+        $(tab).innerHTML = '<div class="empty">Đang tải...</div>';
+        try {
+            if (tab === 'users') {
+                state.users = (yield api('listUsers')).users;
+                drawUsers();
+            }
+            else {
+                state.logs = (yield api('getHistory')).logs;
+                drawHistory();
+            }
+        }
+        catch (e) {
+            if (state.token)
+                $(tab).innerHTML = `<div class="msg">${esc(e.message)}</div>`;
+        }
+    });
 }
-$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { showTab(b.dataset.tab); if (b.dataset.tab === 'orders') refresh(true); } };
-
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) {
+    showTab(b.dataset.tab);
+    if (b.dataset.tab === 'orders')
+        refresh(true);
+} };
 function badge(n) {
-  document.querySelector('[data-tab=users]').textContent = 'Tài khoản' + (n ? ` (${n} chờ)` : '');
+    document.querySelector('[data-tab=users]').textContent = 'Tài khoản' + (n ? ` (${n} chờ)` : '');
 }
-async function checkPending() {
-  if (state.user?.role !== 'Admin') return;
-  try { badge((await api('listUsers', { active: false }, true)).users.filter(u => u.status === 'Chờ duyệt').length); } catch (e) {}
+function checkPending() {
+    return __awaiter(this, void 0, void 0, function* () {
+        var _a;
+        if (((_a = state.user) === null || _a === void 0 ? void 0 : _a.role) !== 'Admin')
+            return;
+        try {
+            badge((yield api('listUsers', { active: false }, true)).users.filter(u => u.status === 'Chờ duyệt').length);
+        }
+        catch (e) { }
+    });
 }
-
 function drawUsers() {
-  const order = { 'Chờ duyệt': 0, 'Hoạt động': 1, 'Khóa': 2 };
-  state.users.sort((a, b) => order[a.status] - order[b.status]);
-  badge(state.users.filter(u => u.status === 'Chờ duyệt').length);
-  const options = (list, current, empty) => `<option value="">${empty}</option>` + list.map(([v, t]) => `<option value="${v}" ${v === current ? 'selected' : ''}>${t}</option>`).join('');
-  $('users').innerHTML = '<div class="cards">' + state.users.map((u, i) => {
-    const self = u.name === state.user.name;
-    return `<div class="card person" data-i="${i}">
+    const order = { 'Chờ duyệt': 0, 'Hoạt động': 1, 'Khóa': 2 };
+    state.users.sort((a, b) => order[a.status] - order[b.status]);
+    badge(state.users.filter(u => u.status === 'Chờ duyệt').length);
+    const options = (list, current, empty) => `<option value="">${empty}</option>` + list.map(([v, t]) => `<option value="${v}" ${v === current ? 'selected' : ''}>${t}</option>`).join('');
+    $('users').innerHTML = '<div class="cards">' + state.users.map((u, i) => {
+        const self = u.name === state.user.name;
+        return `<div class="card person" data-i="${i}">
       <div class="top"><b>${esc(u.name)}</b><span class="tag">${esc(u.status)}</span></div>
       <div class="meta">Đăng ký: ${esc(u.created)}${self ? ' • tài khoản của bạn' : ''}</div>
       ${self ? '' : `<div class="row">
@@ -617,212 +773,263 @@ function drawUsers() {
         ${u.status !== 'Chờ duyệt' ? '<button class="small" data-op="reset">Đặt lại mật khẩu</button>' : ''}
       </div>`}
     </div>`;
-  }).join('') + '</div>';
+    }).join('') + '</div>';
 }
 $('users').onchange = e => {
-  if (e.target.dataset.f === 'role') e.target.parentElement.querySelector('[data-f=khau]').classList.toggle('hidden', e.target.value !== 'ThanhVien');
+    if (e.target.dataset.f === 'role')
+        e.target.parentElement.querySelector('[data-f=khau]').classList.toggle('hidden', e.target.value !== 'ThanhVien');
 };
 $('users').onclick = e => {
-  const b = e.target.closest('[data-op]');
-  if (!b) return;
-  const box = b.closest('[data-i]');
-  const u = state.users[box.dataset.i];
-  const op = b.dataset.op;
-  const data = { name: u.name, op, role: box.querySelector('[data-f=role]').value, khau: box.querySelector('[data-f=khau]').value };
-  const run = async extra => { state.users = (await api('manageUser', { ...data, ...extra })).users; drawUsers(); toast('Đã lưu.', true); };
-  if (op === 'reset') {
-    dialog(`<h3>Đặt lại mật khẩu cho ${esc(u.name)}</h3><label>Mật khẩu mới</label><input id="rPw" autocomplete="off" autocapitalize="off"><ul id="rRules" class="rules"></ul>`,
-      () => run({ newPassword: $('rPw').value }), 'Đặt lại');
-    drawRules('rRules', '');
-    $('rPw').oninput = () => drawRules('rRules', $('rPw').value);
-  } else {
-    const verb = { save: 'Lưu quyền cho', lock: 'Khóa', reject: 'Từ chối', delete: 'Xóa vĩnh viễn' }[op];
-    dialog(`<h3>${verb} ${esc(u.name)}?</h3>${op === 'delete' ? '<p>Tài khoản bị xóa hẳn khỏi hệ thống và không khôi phục được. Muốn dùng lại phải đăng ký mới.</p>' : ''}`, () => run({}), op === 'delete' ? 'Xóa' : undefined);
-  }
+    const b = e.target.closest('[data-op]');
+    if (!b)
+        return;
+    const box = b.closest('[data-i]');
+    const u = state.users[box.dataset.i];
+    const op = b.dataset.op;
+    const data = { name: u.name, op, role: box.querySelector('[data-f=role]').value, khau: box.querySelector('[data-f=khau]').value };
+    const run = (extra) => __awaiter(void 0, void 0, void 0, function* () { state.users = (yield api('manageUser', Object.assign(Object.assign({}, data), extra))).users; drawUsers(); toast('Đã lưu.', true); });
+    if (op === 'reset') {
+        dialog(`<h3>Đặt lại mật khẩu cho ${esc(u.name)}</h3><label>Mật khẩu mới</label><input id="rPw" autocomplete="off" autocapitalize="off"><ul id="rRules" class="rules"></ul>`, () => run({ newPassword: $('rPw').value }), 'Đặt lại');
+        drawRules('rRules', '');
+        $('rPw').oninput = () => drawRules('rRules', $('rPw').value);
+    }
+    else {
+        const verb = { save: 'Lưu quyền cho', lock: 'Khóa', reject: 'Từ chối', delete: 'Xóa vĩnh viễn' }[op];
+        dialog(`<h3>${verb} ${esc(u.name)}?</h3>${op === 'delete' ? '<p>Tài khoản bị xóa hẳn khỏi hệ thống và không khôi phục được. Muốn dùng lại phải đăng ký mới.</p>' : ''}`, () => run({}), op === 'delete' ? 'Xóa' : undefined);
+    }
 };
-
 function drawHistory() {
-  $('history').innerHTML = !state.logs.length ? '<div class="empty">Chưa có lịch sử.</div>' :
-    `<div class="scroll"><table style="min-width:560px"><thead><tr><th>Thời gian</th><th>Người làm</th><th>Lệnh / Đối tượng</th><th>Nội dung</th></tr></thead><tbody>${state.logs.map(l => `
+    $('history').innerHTML = !state.logs.length ? '<div class="empty">Chưa có lịch sử.</div>' :
+        `<div class="scroll"><table style="min-width:560px"><thead><tr><th>Thời gian</th><th>Người làm</th><th>Lệnh / Đối tượng</th><th>Nội dung</th></tr></thead><tbody>${state.logs.map(l => `
     <tr><td>${esc(l.time)}</td><td>${esc(l.who)}</td><td><b>${esc(l.lsx)}</b><div class="meta">${esc(l.title)}</div></td><td>${esc(l.step)}<div class="meta">${l.from ? esc(l.from) + ' → ' : ''}${esc(l.to)}</div></td></tr>`).join('')}</tbody></table></div>`;
 }
-
 /* ---------- Menu tài khoản ---------- */
 $('account').onclick = () => {
-  dialog(`<h3>${esc(state.user.name)}</h3><p class="meta">${esc(state.user.khau || ROLE_NAME[state.user.role])}</p>
+    dialog(`<h3>${esc(state.user.name)}</h3><p class="meta">${esc(state.user.khau || ROLE_NAME[state.user.role])}</p>
     <button type="button" class="wide" id="mPw">Đổi mật khẩu</button>
     <button type="button" class="wide danger" id="mOut">Đăng xuất</button>`);
-  $('mOut').onclick = logout;
-  $('mPw').onclick = () => {
-    $('dlg').close();
-    dialog(`<h3>Đổi mật khẩu</h3><label>Mật khẩu hiện tại</label><input id="cOld" type="password" autocomplete="current-password">
-      <label>Mật khẩu mới</label><div class="pw"><input id="cNew" type="password" autocomplete="new-password"><button type="button" data-show="cNew">Hiện</button></div><ul id="cRules" class="rules"></ul>`,
-      async () => { await api('changePassword', { oldPassword: $('cOld').value, newPassword: $('cNew').value }); toast('Đã đổi mật khẩu.', true); }, 'Đổi');
-    drawRules('cRules', '');
-    $('cNew').oninput = () => drawRules('cRules', $('cNew').value);
-  };
+    $('mOut').onclick = logout;
+    $('mPw').onclick = () => {
+        $('dlg').close();
+        dialog(`<h3>Đổi mật khẩu</h3><label>Mật khẩu hiện tại</label><input id="cOld" type="password" autocomplete="current-password">
+      <label>Mật khẩu mới</label><div class="pw"><input id="cNew" type="password" autocomplete="new-password"><button type="button" data-show="cNew">Hiện</button></div><ul id="cRules" class="rules"></ul>`, () => __awaiter(void 0, void 0, void 0, function* () { yield api('changePassword', { oldPassword: $('cOld').value, newPassword: $('cNew').value }); toast('Đã đổi mật khẩu.', true); }), 'Đổi');
+        drawRules('cRules', '');
+        $('cNew').oninput = () => drawRules('cRules', $('cNew').value);
+    };
 };
-$('reload').onclick = () => state.tab === 'orders' || state.user?.role === 'Khach' ? refresh(true) : showTab(state.tab);
-
+$('reload').onclick = () => { var _a; return state.tab === 'orders' || ((_a = state.user) === null || _a === void 0 ? void 0 : _a.role) === 'Khach' ? refresh(true) : showTab(state.tab); };
 /* ---------- Màn hình TV cho tài khoản Xem: KHSX, chia trang, tự cập nhật mỗi 10 phút ---------- */
 const TV_REFRESH_MS = 10 * 60 * 1000, TV_PAGE_MS = 2 * 60 * 1000;
-state.tvPage = 0; state.tvPages = 1; state.tvErr = '';
+state.tvPage = 0;
+state.tvPages = 1;
+state.tvErr = '';
 let tvPageTimer = null;
 const shortName = t => { const s = String(t || '').replace(/\s*\([^)]*\)\s*$/, '').trim(); return s.length > 26 ? s.slice(0, 25) + '…' : s; };
 const loaiNames = ls => ls.length <= 2 ? ls.map(l => shortName(l.ten) || 'Loại ' + l.n).join(', ') + ' (Loại ' + ls.map(l => l.n).join(', ') + ')' : 'Loại ' + ls.map(l => l.n).join(', ');
 function tvDetail(o) {
-  const L = [];
-  const mk = (cls, t) => L.push(`<span class="ln ${cls}">${esc(t)}</span>`);
-  if (o.done) { mk('ok', '✓ Đã xong tất cả khâu'); }
-  else {
-    const prep = o.steps.filter(s => s.done && ['Cat', 'Truoc', 'CheBan'].includes(s.stage)).pop();
-    if (prep) mk('ok', '✓ ' + prep.label + ' xong' + (prep.at ? ' ' + prep.at : ''));
-    if ((o.loai || []).length) {
-      const by = {};
-      const order = [];
-      o.loai.forEach(l => l.parts.forEach(p => {
-        if (!by[p.label]) { by[p.label] = { done: [], wait: [] }; order.push(p.label); }
-        by[p.label][p.done ? 'done' : 'wait'].push(l);
-      }));
-      const isIn = k => /^In /.test(k);
-      order.filter(k => isIn(k) && by[k].done.length).forEach(k => mk('ok', '✓ ' + k + ' xong ' + loaiNames(by[k].done)));
-      const sd = order.filter(k => !isIn(k) && by[k].done.length && !by[k].wait.length);
-      if (sd.length) mk('ok', '✓ Sau in xong: ' + sd.join(', '));
-      order.filter(k => isIn(k) && by[k].wait.length).forEach(k => mk('wt', '○ ' + k + ' chưa in ' + 'Loại ' + by[k].wait.map(l => l.n).join(', ')));
-      const sw = order.filter(k => !isIn(k) && by[k].wait.length);
-      if (sw.length) mk('wt', '○ Sau in chờ: ' + sw.join(', '));
-    } else {
-      const d = o.steps.filter(s => s.done && !['Cat', 'Truoc', 'CheBan'].includes(s.stage)).map(s => s.label);
-      const w = o.steps.filter(s => !s.done).map(s => s.label);
-      if (d.length) mk('ok', '✓ Xong: ' + d.join(', '));
-      if (w.length) mk('wt', '○ Chờ: ' + w.join(', '));
+    const L = [];
+    const mk = (cls, t) => L.push(`<span class="ln ${cls}">${esc(t)}</span>`);
+    if (o.done) {
+        mk('ok', '✓ Đã xong tất cả khâu');
     }
-  }
-  (o.stuck || []).forEach(k => mk('wn', `⛔ Dừng ở ${k.label} đã ${k.hours} giờ`));
-  if (o.note) mk('wn', '📝 ' + o.note.text);
-  return L.join('') || '<span class="ln wt">—</span>';
+    else {
+        const prep = o.steps.filter(s => s.done && ['Cat', 'Truoc', 'CheBan'].includes(s.stage)).pop();
+        if (prep)
+            mk('ok', '✓ ' + prep.label + ' xong' + (prep.at ? ' ' + prep.at : ''));
+        if ((o.loai || []).length) {
+            const by = {};
+            const order = [];
+            o.loai.forEach(l => l.parts.forEach(p => {
+                if (!by[p.label]) {
+                    by[p.label] = { done: [], wait: [] };
+                    order.push(p.label);
+                }
+                by[p.label][p.done ? 'done' : 'wait'].push(l);
+            }));
+            const isIn = k => /^In /.test(k);
+            order.filter(k => isIn(k) && by[k].done.length).forEach(k => mk('ok', '✓ ' + k + ' xong ' + loaiNames(by[k].done)));
+            const sd = order.filter(k => !isIn(k) && by[k].done.length && !by[k].wait.length);
+            if (sd.length)
+                mk('ok', '✓ Sau in xong: ' + sd.join(', '));
+            order.filter(k => isIn(k) && by[k].wait.length).forEach(k => mk('wt', '○ ' + k + ' chưa in ' + 'Loại ' + by[k].wait.map(l => l.n).join(', ')));
+            const sw = order.filter(k => !isIn(k) && by[k].wait.length);
+            if (sw.length)
+                mk('wt', '○ Sau in chờ: ' + sw.join(', '));
+        }
+        else {
+            const d = o.steps.filter(s => s.done && !['Cat', 'Truoc', 'CheBan'].includes(s.stage)).map(s => s.label);
+            const w = o.steps.filter(s => !s.done).map(s => s.label);
+            if (d.length)
+                mk('ok', '✓ Xong: ' + d.join(', '));
+            if (w.length)
+                mk('wt', '○ Chờ: ' + w.join(', '));
+        }
+    }
+    (o.stuck || []).forEach(k => mk('wn', `⛔ Dừng ở ${k.label} đã ${k.hours} giờ`));
+    if (o.note)
+        mk('wn', '📝 ' + o.note.text);
+    (o.kn || []).filter(x => x.text).forEach(x => mk('nt', '✎ ' + x.label + ': ' + x.text));
+    return L.join('') || '<span class="ln wt">—</span>';
 }
 function tvStatus(o) {
-  const b = [];
-  const add = (c, t) => b.push(`<span class="bg ${c}">${esc(t)}</span>`);
-  if (o.done) add('gr', 'Hoàn thành');
-  else {
-    if (o.risk && o.risk.level) add(o.risk.level === 'red' ? 'r' : 'y', o.risk.text);
-    if ((o.stuck || []).length) add('y', 'Kẹt ' + Math.max.apply(null, o.stuck.map(k => k.hours)) + 'h');
-    add('bl', o.cur === 'In' ? 'Đang in' : o.cur === 'Sau in' ? 'Sau in' : 'Chuẩn bị');
-  }
-  return b.join('');
+    const b = [];
+    const add = (c, t) => b.push(`<span class="bg ${c}">${esc(t)}</span>`);
+    if (o.done)
+        add('gr', 'Hoàn thành');
+    else {
+        if (o.risk && o.risk.level)
+            add(o.risk.level === 'red' ? 'r' : 'y', o.risk.text);
+        if ((o.stuck || []).length)
+            add('y', 'Kẹt ' + Math.max.apply(null, o.stuck.map(k => k.hours)) + 'h');
+        add('bl', o.cur === 'In' ? 'Đang in' : o.cur === 'Sau in' ? 'Sau in' : 'Chuẩn bị');
+    }
+    return b.join('');
 }
 function drawTv() {
-  if (!state.user || state.user.role !== 'Khach') return;
-  const list = state.orders.filter(o => !o.hidden);
-  const rows = list.map(o => {
-    const cls = !o.done && o.risk && o.risk.overdue ? 'rowred' : !o.done && (o.stuck || []).length ? 'rowyel' : '';
-    return `<tr class="${cls}"><td><b>${esc(o.lsx)}</b></td><td>${esc(o.customer)}<br><span class="sub">${esc(o.title)}</span></td><td>${esc(o.due || '')}</td>` +
-      `<td><span class="mini"><i style="width:${o.pct}%"></i></span> ${o.pct}%</td><td>${tvStatus(o)}</td><td>${tvDetail(o)}</td></tr>`;
-  });
-  const now = new Date(), z = n => String(n).padStart(2, '0');
-  $('tv').innerHTML = `<div class="tvbox"><div class="tvtop"><h2>KHSX Nhà máy in bao bì</h2><span id="tvInfo" class="sub"></span></div>` +
-    `<div id="tvErr" class="msg hidden"></div>` +
-    `<table class="tvt"><thead><tr><th style="width:8%">LSX</th><th style="width:19%">Khách hàng / bài in</th><th style="width:7%">Giao</th><th style="width:11%">Tiến độ</th><th style="width:15%">Trạng thái</th><th>Chi tiết</th></tr></thead><tbody>${rows.join('')}</tbody></table>` +
-    (rows.length ? '' : '<div class="empty">Chưa có lệnh sản xuất nào.</div>') + '</div>';
-  state.tvStamp = `${z(now.getHours())}:${z(now.getMinutes())} ${z(now.getDate())}/${z(now.getMonth() + 1)}`;
-  tvPaginate();
-  showTvErr();
+    if (!state.user || state.user.role !== 'Khach')
+        return;
+    const list = state.orders.filter(o => !o.hidden);
+    const rows = list.map(o => {
+        const cls = !o.done && o.risk && o.risk.overdue ? 'rowred' : !o.done && (o.stuck || []).length ? 'rowyel' : '';
+        return `<tr class="${cls}"><td><b>${esc(o.lsx)}</b></td><td>${esc(o.customer)}<br><span class="sub">${esc(o.title)}</span></td><td>${esc(o.due || '')}</td>` +
+            `<td><span class="mini"><i style="width:${o.pct}%"></i></span> ${o.pct}%</td><td>${tvStatus(o)}</td><td>${tvDetail(o)}</td></tr>`;
+    });
+    const now = new Date(), z = n => String(n).padStart(2, '0');
+    $('tv').innerHTML = `<div class="tvbox"><div class="tvtop"><h2>KHSX Nhà máy in bao bì</h2><span id="tvInfo" class="sub"></span></div>` +
+        `<div id="tvErr" class="msg hidden"></div>` +
+        `<table class="tvt"><thead><tr><th style="width:8%">LSX</th><th style="width:19%">Khách hàng / bài in</th><th style="width:7%">Giao</th><th style="width:11%">Tiến độ</th><th style="width:15%">Trạng thái</th><th>Chi tiết</th></tr></thead><tbody>${rows.join('')}</tbody></table>` +
+        (rows.length ? '' : '<div class="empty">Chưa có lệnh sản xuất nào.</div>') + '</div>';
+    state.tvStamp = `${z(now.getHours())}:${z(now.getMinutes())} ${z(now.getDate())}/${z(now.getMonth() + 1)}`;
+    tvPaginate();
+    showTvErr();
 }
 function tvPaginate() {
-  const body = document.querySelector('#tv tbody');
-  if (!body) return;
-  const trs = [...body.children];
-  trs.forEach(t => t.classList.remove('hidden'));
-  const box = $('tv').querySelector('.tvbox');
-  const head = document.querySelector('#tv thead');
-  const avail = innerHeight - body.getBoundingClientRect().top + scrollY - 28;
-  const pages = [[]];
-  let used = 0;
-  trs.forEach(t => {
-    const h = t.offsetHeight;
-    if (used + h > avail && pages[pages.length - 1].length) { pages.push([]); used = 0; }
-    pages[pages.length - 1].push(t); used += h;
-  });
-  state.tvPages = pages.length;
-  if (state.tvPage >= pages.length) state.tvPage = 0;
-  trs.forEach(t => t.classList.add('hidden'));
-  pages[state.tvPage].forEach(t => t.classList.remove('hidden'));
-  const info = $('tvInfo');
-  if (info) info.textContent = `Trang ${state.tvPage + 1}/${pages.length} • Cập nhật lúc ${state.tvStamp || ''}`;
-  clearInterval(tvPageTimer);
-  if (pages.length > 1) tvPageTimer = setInterval(() => { state.tvPage = (state.tvPage + 1) % state.tvPages; tvPaginate(); }, TV_PAGE_MS);
+    const body = document.querySelector('#tv tbody');
+    if (!body)
+        return;
+    const trs = [...body.children];
+    trs.forEach(t => t.classList.remove('hidden'));
+    const box = $('tv').querySelector('.tvbox');
+    const head = document.querySelector('#tv thead');
+    const avail = innerHeight - body.getBoundingClientRect().top + scrollY - 28;
+    const pages = [[]];
+    let used = 0;
+    trs.forEach(t => {
+        const h = t.offsetHeight;
+        if (used + h > avail && pages[pages.length - 1].length) {
+            pages.push([]);
+            used = 0;
+        }
+        pages[pages.length - 1].push(t);
+        used += h;
+    });
+    state.tvPages = pages.length;
+    if (state.tvPage >= pages.length)
+        state.tvPage = 0;
+    trs.forEach(t => t.classList.add('hidden'));
+    pages[state.tvPage].forEach(t => t.classList.remove('hidden'));
+    const info = $('tvInfo');
+    if (info)
+        info.textContent = `Trang ${state.tvPage + 1}/${pages.length} • Cập nhật lúc ${state.tvStamp || ''}`;
+    clearInterval(tvPageTimer);
+    if (pages.length > 1)
+        tvPageTimer = setInterval(() => { state.tvPage = (state.tvPage + 1) % state.tvPages; tvPaginate(); }, TV_PAGE_MS);
 }
 function showTvErr() {
-  const e = $('tvErr');
-  if (!e) return;
-  e.textContent = state.tvErr ? state.tvErr + ' Đang giữ số liệu lúc ' + (state.tvStamp || '') + ', sẽ thử lại sau.' : '';
-  e.classList.toggle('hidden', !state.tvErr);
+    const e = $('tvErr');
+    if (!e)
+        return;
+    e.textContent = state.tvErr ? state.tvErr + ' Đang giữ số liệu lúc ' + (state.tvStamp || '') + ', sẽ thử lại sau.' : '';
+    e.classList.toggle('hidden', !state.tvErr);
 }
-async function tickTv() {
-  if (state.pending || Date.now() - lastSync < TV_REFRESH_MS) return;
-  lastSync = Date.now();
-  try {
-    const r = await api('getOrders', { active: true }, true);
-    state.tvErr = '';
-    applyOrders(r);
-  } catch (e) {
-    if (e.code === 'AUTH') return;
-    state.tvErr = 'Mất kết nối máy chủ.';
-    lastSync = Date.now() - TV_REFRESH_MS + 60000; // thử lại sau 1 phút
-    showTvErr();
-  }
+function tickTv() {
+    return __awaiter(this, void 0, void 0, function* () {
+        if (state.pending || Date.now() - lastSync < TV_REFRESH_MS)
+            return;
+        lastSync = Date.now();
+        try {
+            const r = yield api('getOrders', { active: true }, true);
+            state.tvErr = '';
+            applyOrders(r);
+        }
+        catch (e) {
+            if (e.code === 'AUTH')
+                return;
+            state.tvErr = 'Mất kết nối máy chủ.';
+            lastSync = Date.now() - TV_REFRESH_MS + 60000; // thử lại sau 1 phút
+            showTvErr();
+        }
+    });
 }
-addEventListener('resize', () => { if (state.user && state.user.role === 'Khach') tvPaginate(); });
+addEventListener('resize', () => { if (state.user && state.user.role === 'Khach')
+    tvPaginate(); });
 setInterval(checkVersion, 30 * 60 * 1000);
 /* ---------- Tự đăng xuất sau 1 giờ không thao tác, tự làm mới mỗi phút ---------- */
 function isViewer() { return (state.user ? state.user.role : store.get('role')) === 'Khach'; }
 function expired() { return state.token && !isViewer() && Date.now() - lastActive > IDLE_MS; }
 function touch() { lastActive = Date.now(); activeSinceSync = true; store.set('lastActive', String(lastActive)); }
 ['pointerdown', 'keydown', 'scroll'].forEach(ev => addEventListener(ev, () => {
-  if (expired()) return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
-  if (Date.now() - lastActive > 2000) touch();
+    if (expired())
+        return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
+    if (Date.now() - lastActive > 2000)
+        touch();
 }, { passive: true, capture: true }));
 function tick() {
-  if (state.token && isViewer()) return tickTv();
-  if (expired()) return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
-  if (!state.user || state.dragging || document.hidden || state.pending || $('dlg').open || Date.now() - lastSync < 55000) return;
-  const active = activeSinceSync;
-  activeSinceSync = false;
-  lastSync = Date.now();
-  if (state.tab === 'orders') refresh(active).then(checkPending);
-  else if (active) api('getOrders', {}, true).catch(() => {});
+    if (state.token && isViewer())
+        return tickTv();
+    if (expired())
+        return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
+    if (!state.user || state.dragging || document.hidden || state.pending || $('dlg').open || Date.now() - lastSync < 55000)
+        return;
+    const active = activeSinceSync;
+    activeSinceSync = false;
+    lastSync = Date.now();
+    if (state.tab === 'orders')
+        refresh(active).then(checkPending);
+    else if (active)
+        api('getOrders', {}, true).catch(() => { });
 }
 setInterval(tick, 15000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-
-
+document.addEventListener('visibilitychange', () => { if (!document.hidden)
+    tick(); });
 /* ---------- Tự cập nhật giao diện: shortcut/PWA hay giữ bản cũ trong cache ---------- */
-async function checkVersion() {
-  try {
-    const r = await fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
-    const m = (await r.text()).match(/const APP_VER = '([^']+)'/);
-    if (m && m[1] !== APP_VER) {
-      const u = new URL(location.href);
-      u.searchParams.set('v', m[1]);
-      location.replace(u.toString());
-    }
-  } catch (e) { /* offline: bỏ qua */ }
+function checkVersion() {
+    return __awaiter(this, void 0, void 0, function* () {
+        try {
+            const r = yield fetch(location.pathname + '?_=' + Date.now(), { cache: 'no-store' });
+            const m = (yield r.text()).match(/const APP_VER = '([^']+)'/);
+            if (m && m[1] !== APP_VER) {
+                const u = new URL(location.href);
+                u.searchParams.set('v', m[1]);
+                location.replace(u.toString());
+            }
+        }
+        catch (e) { /* offline: bỏ qua */ }
+    });
 }
 checkVersion();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkVersion(); });
-
+document.addEventListener('visibilitychange', () => { if (!document.hidden)
+    checkVersion(); });
 /* ---------- Khởi động ---------- */
 document.querySelectorAll('img.logo').forEach(i => { i.onerror = () => { i.onerror = null; i.src = 'icon-192.png'; }; i.src = LOGO; });
-(async () => {
-  setAuthMode(false);
-  if (!state.token) return;
-  if (expired()) return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
-  authMsg('Đang mở lại phiên đăng nhập...', true);
-  try { touch(); applyOrders(await api('getOrders')); checkPending(); }
-  catch (e) { if (e.code !== 'AUTH') authMsg(e.message); }
-})();
+(() => __awaiter(void 0, void 0, void 0, function* () {
+    setAuthMode(false);
+    if (!state.token)
+        return;
+    if (expired())
+        return signOut('Đã tự đăng xuất vì hơn 1 giờ không thao tác.');
+    authMsg('Đang mở lại phiên đăng nhập...', true);
+    try {
+        touch();
+        applyOrders(yield api('getOrders'));
+        checkPending();
+    }
+    catch (e) {
+        if (e.code !== 'AUTH')
+            authMsg(e.message);
+    }
+}))();
+
 </script>
 </body>
 </html>
