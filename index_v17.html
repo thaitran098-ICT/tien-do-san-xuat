@@ -188,7 +188,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 // Link máy chủ (/exec) nằm trong file config.js
-const APP_VER = '2026-12-20 v17';
+const APP_VER = '2026-12-21 v18';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -468,10 +468,10 @@ const knHtml = o => (o.kn || []).map(x => {
     const meta = esc([x.by, x.at].filter(Boolean).join(' • ') + (x.n ? ' • đã sửa 1 lần' : ''));
     const first = !x.text;
     if (x.edit && (first || state.knEdit.has(key)))
-        return `<div class="kn"><div class="kt">Khâu ${esc(x.label)}</div><textarea maxlength="200" rows="2" placeholder="${first ? 'Nhập ghi chú của khâu ' + esc(x.label) + ' (tối đa 200 ký tự). Sau khi lưu chỉ được sửa lại 1 lần.' : 'Đây là lần sửa duy nhất, lưu xong sẽ khóa hẳn.'}" data-kn="${esc(key)}">${esc(x.text)}</textarea><div class="kr"><span class="cnt">${x.text.length}/200</span><span><button class="small" data-do="kncancel" data-o="${idx}" data-k="${esc(x.k)}">Hủy</button> <button class="small primary" data-do="knsave" data-o="${idx}" data-k="${esc(x.k)}">Lưu</button></span></div></div>`;
+        return `<div class="kn"><div class="kt">${esc(x.label)}</div><textarea maxlength="200" rows="2" placeholder="${first ? 'Nhập ghi chú của khâu ' + esc(x.label) + ' (tối đa 200 ký tự). Sau khi lưu chỉ được sửa lại 1 lần.' : 'Đây là lần sửa duy nhất, lưu xong sẽ khóa hẳn.'}" data-kn="${esc(key)}">${esc(x.text)}</textarea><div class="kr"><span class="cnt">${x.text.length}/200</span><span><button class="small" data-do="kncancel" data-o="${idx}" data-k="${esc(x.k)}">Hủy</button> <button class="small primary" data-do="knsave" data-o="${idx}" data-k="${esc(x.k)}">Lưu</button></span></div></div>`;
     if (!x.text)
         return '';
-    return `<div class="kn"><div class="kt">Khâu ${esc(x.label)}</div><div class="kb">${esc(x.text)}</div><div class="km"><span>${meta}</span>${x.edit ? `<button class="small" data-do="knedit" data-o="${idx}" data-k="${esc(x.k)}">Sửa (1 lần duy nhất)</button>` : ''}</div></div>`;
+    return `<div class="kn"><div class="kt">${esc(x.label)}</div><div class="kb">${esc(x.text)}</div><div class="km"><span>${meta}</span>${x.edit ? `<button class="small" data-do="knedit" data-o="${idx}" data-k="${esc(x.k)}">Sửa (1 lần duy nhất)</button>` : ''}</div></div>`;
 }).join('');
 const warnHtml = o => state.user.role === 'Admin' && o.warn ? `<div class="why">⚠ ${esc(o.warn)}</div>` : '';
 const hideBtn = o => state.user.role === 'Admin'
@@ -904,7 +904,7 @@ function tvDetail(o) {
     (o.stuck || []).forEach(k => mk('wn', `⛔ Dừng ở ${k.label} đã ${k.hours} giờ`));
     if (o.note)
         mk('wn', '📝 ' + o.note.text);
-    (o.kn || []).filter(x => x.text).forEach(x => mk('nt', '✎ Khâu ' + x.label + ': ' + x.text + (x.at ? ' (' + x.at + ')' : '')));
+    (o.kn || []).filter(x => x.text).forEach(x => mk('nt', '✎ ' + x.label + ': ' + x.text + (x.at ? ' (' + x.at + ')' : '')));
     return L.join('') || '<span class="ln wt">—</span>';
 }
 function tvStatus(o) {
