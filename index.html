@@ -189,7 +189,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 // Link máy chủ (/exec) nằm trong file config.js
-const APP_VER = '2026-12-21 v19';
+const APP_VER = '2026-12-22 v21';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -613,9 +613,32 @@ $('list').onclick = e => {
         const s = o.steps[b.dataset.s];
         if (b.disabled)
             return;
+        const staff = state.user.role === 'ThanhVien';
+        const kk = s.stage === 'In' ? 'In' : (s.group || '');
+        const kn = (o.kn || []).filter(x => x.k === kk)[0];
+        const needNote = s.can === 'done' && !!kn && !kn.text;
+        const args = { lsx: o.lsx, stage: s.stage, machine: s.machine, group: s.group || '' };
+        if (s.can === 'done' && (needNote || staff)) {
+            // Hoàn thành: xác nhận; khâu có ô ghi chú thì bắt buộc nhập số lượng đầu ra
+            dialog(`<h3>Hoàn thành ${esc(s.label)}?</h3><p class="meta">${esc(o.lsx)} • ${esc(o.title)}</p>
+        ${needNote ? `<label for="hNote">Số lượng đầu ra / ghi chú khâu ${esc(kn.label)} (bắt buộc, tối đa 200 ký tự)</label><textarea id="hNote" maxlength="200" rows="3"></textarea><div id="hCnt" style="font-size:12px;color:var(--mute)">0/200</div><p class="meta">Lưu xong không sửa lại được.</p>` : ''}
+        ${staff ? '<p class="meta">Sau khi hoàn thành, lệnh sẽ ẩn khỏi danh sách của khâu bạn. Nếu bấm nhầm, nhờ Admin hủy.</p>' : ''}`, () => __awaiter(void 0, void 0, void 0, function* () {
+                let note = '';
+                if (needNote) {
+                    note = $('hNote').value.trim();
+                    if (!note)
+                        throw new Error('Hãy nhập số lượng đầu ra trước khi hoàn thành.');
+                }
+                yield send('setStep', Object.assign({ done: true, note }, args));
+                toast('Đã hoàn thành ' + s.label + ' • ' + o.lsx + (staff ? '. Lệnh đã ẩn khỏi danh sách của bạn.' : (s.group === 'ThanhPham' ? '. Lệnh đã tự ẩn.' : '')), true);
+            }), 'Hoàn thành');
+            if (needNote)
+                $('hNote').oninput = () => { $('hCnt').textContent = $('hNote').value.length + '/200'; };
+            return;
+        }
         b.disabled = true;
-        send('setStep', { lsx: o.lsx, stage: s.stage, machine: s.machine, group: s.group || '', done: s.can === 'done' })
-            .then(() => toast((s.can === 'done' ? 'Đã hoàn thành ' : 'Đã hủy ') + s.label + ' • ' + o.lsx, true))
+        send('setStep', Object.assign({ done: s.can === 'done' }, args))
+            .then(() => toast((s.can === 'done' ? 'Đã hoàn thành ' : 'Đã hủy ') + s.label + ' • ' + o.lsx + (s.group === 'ThanhPham' && s.can === 'done' ? '. Lệnh đã tự ẩn.' : ''), true))
             .catch(e => { toast(e.message); b.disabled = false; });
     }
     else if (b.dataset.do === 'knedit') {
