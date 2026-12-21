@@ -151,6 +151,7 @@ dialog h3{margin:0 0 6px}
     <div id="authMsg" class="msg hidden"></div>
     <button class="primary wide" id="authBtn">Đăng nhập</button>
     <button type="button" class="link" id="authSwitch">Chưa có tài khoản? Đăng ký</button>
+    <div id="verLine" class="meta" style="text-align:center;margin-top:12px"></div>
   </form>
 
   <section id="orders" class="hidden">
@@ -188,7 +189,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 // Link máy chủ (/exec) nằm trong file config.js
-const APP_VER = '2026-12-21 v18';
+const APP_VER = '2026-12-21 v19';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -467,6 +468,8 @@ const knHtml = o => (o.kn || []).map(x => {
     const key = o.lsx + '|' + x.k, idx = state.orders.indexOf(o);
     const meta = esc([x.by, x.at].filter(Boolean).join(' • ') + (x.n ? ' • đã sửa 1 lần' : ''));
     const first = !x.text;
+    if (!x.text && x.lock)
+        return `<div class="kn"><div class="kt">${esc(x.label)}</div><textarea rows="2" disabled placeholder="🔒 ${esc(x.lock)} hoàn thành thì mới nhập được ghi chú."></textarea></div>`;
     if (x.edit && (first || state.knEdit.has(key)))
         return `<div class="kn"><div class="kt">${esc(x.label)}</div><textarea maxlength="200" rows="2" placeholder="${first ? 'Nhập ghi chú của khâu ' + esc(x.label) + ' (tối đa 200 ký tự). Sau khi lưu chỉ được sửa lại 1 lần.' : 'Đây là lần sửa duy nhất, lưu xong sẽ khóa hẳn.'}" data-kn="${esc(key)}">${esc(x.text)}</textarea><div class="kr"><span class="cnt">${x.text.length}/200</span><span><button class="small" data-do="kncancel" data-o="${idx}" data-k="${esc(x.k)}">Hủy</button> <button class="small primary" data-do="knsave" data-o="${idx}" data-k="${esc(x.k)}">Lưu</button></span></div></div>`;
     if (!x.text)
@@ -1046,6 +1049,20 @@ function checkVersion() {
 checkVersion();
 document.addEventListener('visibilitychange', () => { if (!document.hidden)
     checkVersion(); });
+/* ---------- Dòng phiên bản ở trang đăng nhập ---------- */
+(function () {
+    const el = $('verLine');
+    if (!el)
+        return;
+    const show = srv => { el.textContent = 'Giao diện: ' + APP_VER + (srv ? ' • Máy chủ: ' + srv : ''); };
+    show('');
+    if (!/^https?:/.test(API_URL))
+        return;
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000));
+    Promise.race([fetch(API_URL).then(r => r.json()), timeout])
+        .then(j => show(j && j.ver ? j.ver + (j.ver !== APP_VER ? ' (khác giao diện)' : '') : 'bản cũ'))
+        .catch(() => { });
+})();
 /* ---------- Khởi động ---------- */
 document.querySelectorAll('img.logo').forEach(i => { i.onerror = () => { i.onerror = null; i.src = 'icon-192.png'; }; i.src = LOGO; });
 (() => __awaiter(void 0, void 0, void 0, function* () {
