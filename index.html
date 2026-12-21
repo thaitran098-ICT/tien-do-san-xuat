@@ -69,10 +69,13 @@ label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
 .bg.r{background:#fecaca;color:#991b1b}.bg.y{background:#fde68a;color:#854d0e}.bg.gr{background:#dcfce7;color:#166534}.bg.bl{background:#dbeafe;color:#1e40af}
 .mini{display:inline-block;width:3.2em;height:.5em;border-radius:99px;background:#e2e8f0;vertical-align:middle;overflow:hidden}.mini i{display:block;height:100%;background:var(--g)}
 body.tvmode main{max-width:none}
-.kn{margin:8px 0;padding:8px 10px;border:1px solid #bfd0ea;border-radius:10px;background:#f6f9ff}
-.kn label{margin:0 0 4px;font-size:13px}.kn textarea{min-height:56px;resize:vertical;font-size:15px}
-.kn .kr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}.kn .cnt{font-size:12px;color:var(--mute)}
-.kn.ro{background:#fff;font-size:13.5px}.kn small{display:block;color:var(--mute);font-size:12px}
+.verbad{position:relative}.verbad::after{content:'';position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#d93025}
+.kn{margin:8px 0;border-radius:6px;background:#f2f2f2;padding:12px 14px}
+.kn .kt{font-weight:600;font-size:15px;color:#222;margin-bottom:6px}
+.kn .kb{color:#444;font-size:14.5px;line-height:1.5;white-space:pre-wrap}
+.kn .km{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--mute)}
+.kn textarea{min-height:60px;resize:vertical;font-size:15px;background:#fff}
+.kn .cnt{font-size:12px;color:var(--mute)}.kn .kr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .tvt .nt{color:#1e3a8a}
 .card.off{opacity:.65;border-style:dashed}
 .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -185,7 +188,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
     });
 };
 // Link máy chủ (/exec) nằm trong file config.js
-const APP_VER = '2026-12-20 v12';
+const APP_VER = '2026-12-21 v18';
 const API_URL = window.API_URL || '';
 const LOGO = 'https://lh3.googleusercontent.com/d/1gEBKqymgPbxfihDYB8J9FPAknf3lAaqN';
 const IDLE_MS = 60 * 60 * 1000;
@@ -388,6 +391,8 @@ function applyOrders(r) {
         return;
     state.user = r.user;
     state.orders = r.orders;
+    state.srvVer = r.ver || '';
+    $('account').classList.toggle('verbad', state.srvVer !== APP_VER);
     lastSync = Date.now();
     const admin = r.user.role === 'Admin';
     const viewer = r.user.role === 'Khach';
@@ -456,10 +461,18 @@ const NOTE_PRESETS = ['Chờ vật tư', 'Máy hỏng', 'Chờ duyệt mẫu', '
 const NOTE_OTHER = 'Lý do khác';
 const noteHtml = o => o.note ? `<div class="note">📝 ${esc(o.note.text)}<small>${esc([o.note.by, o.note.at].filter(Boolean).join(' • '))}</small></div>` : '';
 const noteBtn = o => state.user.role === 'Admin' || state.user.role === 'ThanhVien'
-    ? `<button class="small" data-do="note" data-o="${state.orders.indexOf(o)}">📝 Ghi chú</button>` : '';
-const knHtml = o => (o.kn || []).map(x => x.edit
-    ? `<div class="kn"><label>✎ Ghi chú khâu ${esc(x.label)} (tối đa 200 ký tự)</label><textarea maxlength="200" rows="2" data-kn="${esc(o.lsx)}|${esc(x.k)}">${esc(x.text)}</textarea><div class="kr"><span class="cnt">${x.text.length}/200</span><button class="small primary" data-do="knsave" data-o="${state.orders.indexOf(o)}" data-k="${esc(x.k)}">Lưu</button></div>${x.text ? `<small>${esc([x.by, x.at].filter(Boolean).join(' • '))}</small>` : ''}</div>`
-    : x.text ? `<div class="kn ro"><b>✎ ${esc(x.label)}:</b> ${esc(x.text)}<small>${esc([x.by, x.at].filter(Boolean).join(' • '))}</small></div>` : '').join('');
+    ? `<button class="small" data-do="note" data-o="${state.orders.indexOf(o)}">📝 Báo cáo</button>` : '';
+state.knEdit = new Set();
+const knHtml = o => (o.kn || []).map(x => {
+    const key = o.lsx + '|' + x.k, idx = state.orders.indexOf(o);
+    const meta = esc([x.by, x.at].filter(Boolean).join(' • ') + (x.n ? ' • đã sửa 1 lần' : ''));
+    const first = !x.text;
+    if (x.edit && (first || state.knEdit.has(key)))
+        return `<div class="kn"><div class="kt">${esc(x.label)}</div><textarea maxlength="200" rows="2" placeholder="${first ? 'Nhập ghi chú của khâu ' + esc(x.label) + ' (tối đa 200 ký tự). Sau khi lưu chỉ được sửa lại 1 lần.' : 'Đây là lần sửa duy nhất, lưu xong sẽ khóa hẳn.'}" data-kn="${esc(key)}">${esc(x.text)}</textarea><div class="kr"><span class="cnt">${x.text.length}/200</span><span><button class="small" data-do="kncancel" data-o="${idx}" data-k="${esc(x.k)}">Hủy</button> <button class="small primary" data-do="knsave" data-o="${idx}" data-k="${esc(x.k)}">Lưu</button></span></div></div>`;
+    if (!x.text)
+        return '';
+    return `<div class="kn"><div class="kt">${esc(x.label)}</div><div class="kb">${esc(x.text)}</div><div class="km"><span>${meta}</span>${x.edit ? `<button class="small" data-do="knedit" data-o="${idx}" data-k="${esc(x.k)}">Sửa (1 lần duy nhất)</button>` : ''}</div></div>`;
+}).join('');
 const warnHtml = o => state.user.role === 'Admin' && o.warn ? `<div class="why">⚠ ${esc(o.warn)}</div>` : '';
 const hideBtn = o => state.user.role === 'Admin'
     ? `<button class="small" data-do="hide" data-o="${state.orders.indexOf(o)}">${o.hidden ? 'Bỏ ẩn' : 'Ẩn'}</button>` : '';
@@ -602,23 +615,44 @@ $('list').onclick = e => {
             .then(() => toast((s.can === 'done' ? 'Đã hoàn thành ' : 'Đã hủy ') + s.label + ' • ' + o.lsx, true))
             .catch(e => { toast(e.message); b.disabled = false; });
     }
+    else if (b.dataset.do === 'knedit') {
+        state.knEdit.add(o.lsx + '|' + b.dataset.k);
+        render();
+    }
+    else if (b.dataset.do === 'kncancel') {
+        const key = o.lsx + '|' + b.dataset.k;
+        if (state.knEdit.has(key)) {
+            state.knEdit.delete(key);
+            render();
+            return;
+        }
+        b.closest('.kn').querySelector('textarea').value = '';
+        b.closest('.kn').querySelector('.cnt').textContent = '0/200';
+    }
     else if (b.dataset.do === 'knsave') {
         const ta = b.closest('.kn').querySelector('textarea');
+        const txt = ta.value.trim();
+        const key = o.lsx + '|' + b.dataset.k;
+        const editing = state.knEdit.has(key);
         if (b.disabled)
             return;
+        if (!txt)
+            return toast('Hãy nhập nội dung ghi chú.');
+        if (!confirm(editing ? 'Đây là lần sửa duy nhất. Lưu xong sẽ không sửa được nữa. Lưu?' : 'Lưu ghi chú khâu này? Sau khi lưu bạn chỉ được sửa lại 1 lần.'))
+            return;
         b.disabled = true;
-        send('setKhauNote', { lsx: o.lsx, k: b.dataset.k, note: ta.value.trim() })
-            .then(() => toast('Đã lưu ghi chú khâu • ' + o.lsx, true))
+        send('setKhauNote', { lsx: o.lsx, k: b.dataset.k, note: txt })
+            .then(() => { state.knEdit.delete(key); toast('Đã lưu ghi chú khâu • ' + o.lsx, true); render(); })
             .catch(e => { toast(e.message); b.disabled = false; });
     }
     else if (b.dataset.do === 'note') {
         const cur = o.note ? o.note.text : '';
         const sel = cur ? (NOTE_PRESETS.includes(cur) ? cur : NOTE_OTHER) : '';
-        dialog(`<h3>Ghi chú lệnh ${esc(o.lsx)}</h3>
+        dialog(`<h3>Báo cáo lệnh ${esc(o.lsx)}</h3>
       <label>Lý do</label>
       <select id="nPre"><option value="">-- Chọn lý do --</option>${[...NOTE_PRESETS, NOTE_OTHER].map(p => `<option ${p === sel ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
       <div id="nBox" class="${sel === NOTE_OTHER ? '' : 'hidden'}"><label>Nội dung (tối đa 120 ký tự)</label><input id="nTxt" maxlength="120" value="${esc(sel === NOTE_OTHER ? cur : '')}"></div>
-      ${cur ? '<button type="button" class="small danger" id="nDel" style="margin-top:10px">Xóa ghi chú</button>' : ''}`, () => __awaiter(void 0, void 0, void 0, function* () {
+      ${cur ? '<button type="button" class="small danger" id="nDel" style="margin-top:10px">Xóa báo cáo</button>' : ''}`, () => __awaiter(void 0, void 0, void 0, function* () {
             const pre = $('nPre').value;
             if (!pre)
                 throw new Error('Hãy chọn lý do.');
@@ -626,7 +660,7 @@ $('list').onclick = e => {
             if (!t)
                 throw new Error('Hãy nhập nội dung cho "' + NOTE_OTHER + '".');
             yield send('setNote', { lsx: o.lsx, note: t });
-            toast('Đã lưu ghi chú.', true);
+            toast('Đã lưu báo cáo.', true);
         }), 'Lưu');
         $('nPre').onchange = () => {
             const other = $('nPre').value === NOTE_OTHER;
@@ -639,7 +673,7 @@ $('list').onclick = e => {
                 try {
                     yield send('setNote', { lsx: o.lsx, note: '' });
                     $('dlg').close();
-                    toast('Đã xóa ghi chú.', true);
+                    toast('Đã xóa báo cáo.', true);
                 }
                 catch (e) {
                     toast(e.message);
@@ -806,6 +840,8 @@ function drawHistory() {
 /* ---------- Menu tài khoản ---------- */
 $('account').onclick = () => {
     dialog(`<h3>${esc(state.user.name)}</h3><p class="meta">${esc(state.user.khau || ROLE_NAME[state.user.role])}</p>
+    <div class="meta" style="margin:8px 0">Giao diện: ${esc(APP_VER)}<br>Máy chủ: ${esc(state.srvVer || 'bản cũ (chưa cập nhật)')}</div>
+    ${state.srvVer !== APP_VER ? '<div style="margin:6px 0;padding:8px 10px;border-radius:6px;background:#fdecea;color:#b3261e;font-size:13px">Hai phần chưa cùng phiên bản: ' + (state.srvVer ? 'cần cập nhật phần cũ hơn.' : 'máy chủ (Apps Script) chưa triển khai Phiên bản mới.') + ' Báo IT.</div>' : ''}
     <button type="button" class="wide" id="mPw">Đổi mật khẩu</button>
     <button type="button" class="wide danger" id="mOut">Đăng xuất</button>`);
     $('mOut').onclick = logout;
@@ -868,7 +904,7 @@ function tvDetail(o) {
     (o.stuck || []).forEach(k => mk('wn', `⛔ Dừng ở ${k.label} đã ${k.hours} giờ`));
     if (o.note)
         mk('wn', '📝 ' + o.note.text);
-    (o.kn || []).filter(x => x.text).forEach(x => mk('nt', '✎ ' + x.label + ': ' + x.text));
+    (o.kn || []).filter(x => x.text).forEach(x => mk('nt', '✎ ' + x.label + ': ' + x.text + (x.at ? ' (' + x.at + ')' : '')));
     return L.join('') || '<span class="ln wt">—</span>';
 }
 function tvStatus(o) {
